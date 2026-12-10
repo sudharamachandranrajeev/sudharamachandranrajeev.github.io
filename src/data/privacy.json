@@ -1,0 +1,284 @@
+{
+  "lastUpdated": "10 December 2026",
+  "developer": "Rajeev Sudharamachandran, an independent developer based in Northern Ireland, UK",
+  "apps": [
+    {
+      "slug": "artha",
+      "name": "Artha",
+      "projectSlug": "artha-personal-finance",
+      "what": "a personal finance app for accounts, spending, bills and investments",
+      "usesMlKit": true,
+      "summary": [
+        "Your financial data is stored on your device, in an encrypted database.",
+        "The developer does not collect, receive or sell any of your data. There are no adverts or trackers.",
+        "Nothing about your finances leaves your device unless you turn on sync, AI help or Paperless import. Artha also downloads public exchange rates, interest rates, headlines and security updates, which send nothing about you."
+      ],
+      "onDevice": [
+        "Accounts, transactions, budgets, bills, investments and categories you enter or import.",
+        "Bank statements you import (PDF, CSV, spreadsheet, OFX, QIF and other statement files, or a photo or scan of a paper statement). Pictures are read on the device.",
+        "Receipts you attach to transactions. A receipt file stays on the device you added it on, encrypted.",
+        "Your settings, and any AI service key you add. Keys are kept in the device's secure key store, never in the database or in sync.",
+        "A record of AI use on this device: when, which provider and feature, and how many suggestions you applied. It never holds the text sent or the answer."
+      ],
+      "leaves": [
+        {
+          "to": "Frankfurter (European Central Bank exchange rates)",
+          "what": "The currency codes you use. No amounts or accounts.",
+          "when": "Once a day. Switch it off in Settings, under Exchange rates (Update daily)."
+        },
+        {
+          "to": "UK public data and news sources",
+          "what": "Requests for Bank Rate, inflation figures and headlines from the Bank of England, ONS, HMRC, FCA, MoneySavingExpert and BBC. Nothing about you is sent.",
+          "when": "When you open Insights, at most every 6 hours. Switch it off in Settings, under News and rates."
+        },
+        {
+          "to": "A sync server you choose",
+          "what": "Your changes, encrypted on the device before they are sent. The server can store and pass them on but cannot read balances, payees or amounts. Only your devices hold the key.",
+          "when": "Only if you turn on sync. The server is one you run yourself (at home or on your own cloud account); the developer does not run it."
+        },
+        {
+          "to": "An AI service you choose",
+          "what": "For Ask Artha: your question and a rounded summary of your finances (no payees, account names or account numbers), sent to Anthropic with your own key. You can read the summary first under the eye icon. For AI help with your books: the detail that one task needs, including payees, memos and amounts, sent to the provider you pick (a local model on your own computer or network, Anthropic, OpenAI, Google, OpenRouter, another OpenAI-compatible service, or a subscription tool on your computer). For any provider outside your own network, Artha first shows exactly what will be sent, and nothing leaves until you tap Send.",
+          "when": "Only if you turn it on. It is off by default. That provider's own privacy policy applies to what you send it."
+        },
+        {
+          "to": "Your Paperless-ngx server",
+          "what": "Requests to list and download the statements you pick, using the address and token you enter.",
+          "when": "Only if you connect it on the Import page. The server is one you run yourself."
+        },
+        {
+          "to": "GitHub and CISA (updates and security checks)",
+          "what": "Requests for the newest version of Artha and for signed security advisories (GitHub), and for the public list of software flaws being used in attacks (US CISA). Nothing about you is sent.",
+          "when": "When the app starts and when Settings shows its security checks, at most once or twice a day. Switch off the version and threat checks in Settings, under Sentinel. The advisories file has no switch."
+        },
+        {
+          "to": "Google (Android only)",
+          "what": "Artha reads photos and scans of statements with Google's ML Kit text reader, which works on the device. Google says ML Kit may send it device and app details, performance figures and error codes for diagnostics and usage analytics. Google's disclosure does not include your pictures or their text.",
+          "when": "On Android, when you import a photo or a scanned statement."
+        }
+      ],
+      "permissions": [
+        {
+          "name": "Internet",
+          "why": "For sync, AI help, Paperless import, exchange rates, news and rates, and update and security checks."
+        },
+        {
+          "name": "Biometric unlock",
+          "why": "To unlock the app with your fingerprint, face or device PIN, if you turn on app lock."
+        }
+      ],
+      "security": [
+        "Data on the device is encrypted. The key is held in the system's secure key store (Android Keystore, Windows Credential Manager or the Linux keyring).",
+        "Synced data is end-to-end encrypted: only your devices can read it.",
+        "Android system backup is switched off for the app, so your encrypted data is not copied to a cloud backup."
+      ],
+      "control": [
+        "Turn sync, AI help, exchange rates, news and rates, and update checks on or off in Settings.",
+        "On Android, uninstalling the app deletes all of its data on that device. Turn on sync first if you want to keep it.",
+        "Your password and recovery key are the only ways to unlock synced data. If you lose both, no one can recover it, including the developer."
+      ]
+    },
+    {
+      "slug": "vidya",
+      "name": "Vidya",
+      "projectSlug": "vidya-learning-manager",
+      "what": "a study companion for learning goals, courses, flashcards and interview practice",
+      "usesMlKit": false,
+      "summary": [
+        "Your study data is stored on your device, in an encrypted database. No account is needed.",
+        "The developer does not collect, receive or sell any of your data. There are no adverts, analytics or trackers.",
+        "Vidya goes online when you ask it to: to search free course catalogues, read a link's title, look up an employer, use an AI service you set up, download practice models, or sync with your own server. On its own it only checks for updates and security advisories, which send nothing about you."
+      ],
+      "onDevice": [
+        "Goals, courses, topics, notes, flashcards, quiz and test scores, study time, skills, portfolio items and interview practice you record.",
+        "Interview answers you speak: the audio is turned into text on the device. Recordings are kept in a temporary folder and deleted when you leave the round, or the next time the app starts; only the text is kept.",
+        "Optional video takes of your practice answers, kept only in the app's private folder. They are never synced, never backed up and never sent to an AI, and are deleted after 14 days unless you change this.",
+        "Your settings, and any service keys you add, kept in the device's secure key store and never synced."
+      ],
+      "leaves": [
+        {
+          "to": "Free course catalogues",
+          "what": "A copy of Microsoft Learn's public catalogue, searched on your device, so your search words do not go to Microsoft. Your search words are sent to MIT Learn and Open Library, and to YouTube if you add your own YouTube Data API key. Vidya keeps links and titles only.",
+          "when": "Only when you tap Search."
+        },
+        {
+          "to": "A website you paste",
+          "what": "A request for that page's title (through YouTube's or Vimeo's own link service for their videos).",
+          "when": "Only when you tap the button to read a link's title."
+        },
+        {
+          "to": "Public employer registers",
+          "what": "The employer name you look up, sent to the NHS Organisation Data Service, and to the Care Quality Commission and Companies House if you add your own keys for them.",
+          "when": "Only when you look an employer up for a job dossier."
+        },
+        {
+          "to": "An AI service you choose",
+          "what": "The text needed for the task: for example your goal to draft a plan, topic titles to write questions, or the interview questions, criteria and the words of your answer to score it. Audio and video are never sent.",
+          "when": "Only if you set up Ask AI. You can use a local model on your own computer instead. That provider's own privacy policy applies to what you send it."
+        },
+        {
+          "to": "Model and update downloads",
+          "what": "Requests to download the speech models and the face-position model used in interview practice (from GitHub and Google's model storage), and to check GitHub for a newer version of the app. Nothing about you is sent.",
+          "when": "Models download only when you ask for them or turn on the camera check. The update check runs when the app starts; switch it off in Settings, under Sentinel (Look for new versions)."
+        },
+        {
+          "to": "GitHub and CISA (security checks)",
+          "what": "Requests for signed security advisories (GitHub) and for the public list of software flaws being used in attacks (US CISA). Nothing about you is sent.",
+          "when": "When Settings shows its security checks, at most twice a day. Switch off the threat list in Settings, under Sentinel (Watch for attacks under way). The advisories file has no switch."
+        },
+        {
+          "to": "A sync server you choose",
+          "what": "Your study data, encrypted on the device before it is sent. The server cannot read it.",
+          "when": "Only if you turn on sync. The server is one you run yourself; the developer does not run it."
+        }
+      ],
+      "permissions": [
+        {
+          "name": "Internet",
+          "why": "For searches, employer look-ups, AI services, downloads, update and security checks, and sync."
+        },
+        {
+          "name": "Microphone",
+          "why": "To hear your spoken answers in interview practice. Speech is turned into text on the device."
+        },
+        {
+          "name": "Camera",
+          "why": "For the optional camera set-up check and optional video takes. Both are off until you turn them on. The set-up check finds where your face is in the picture, on the device, to give framing and lighting tips. Nothing is scored, saved or sent."
+        },
+        {
+          "name": "Notifications",
+          "why": "For study reminders."
+        },
+        {
+          "name": "Run at start-up",
+          "why": "To put your reminders back after the phone restarts."
+        },
+        {
+          "name": "Biometric unlock",
+          "why": "To unlock the app with your fingerprint, face or device PIN, if you turn on app lock."
+        }
+      ],
+      "security": [
+        "Data on the device is encrypted. The key is held in the system's secure key store.",
+        "Synced data is end-to-end encrypted: only your devices can read it.",
+        "Android system backup is switched off for the app."
+      ],
+      "control": [
+        "Export your study history (programs, courses, topics, items done, quiz scores, study time and notes) as Markdown or JSON from Settings.",
+        "Delete all video takes at any time in Settings.",
+        "Offline practice stops the interview screens from reaching any other machine. Only a local AI on your own computer still works.",
+        "On Android, uninstalling the app deletes all of its data on that device. Sync or export first if you want to keep it."
+      ]
+    },
+    {
+      "slug": "udyoga",
+      "name": "Udyoga",
+      "projectSlug": "udyoga-career-manager",
+      "what": "a career coach and job-search organiser",
+      "usesMlKit": true,
+      "summary": [
+        "Your profile, CVs, jobs, applications and contacts are stored on your device, in an encrypted database.",
+        "The developer does not collect, receive or sell any of your data. There are no adverts or trackers.",
+        "Udyoga contacts job sites and public career data sources to find openings, and an AI service you choose to read your CV and draft text. Everything else stays on your device unless you turn on sync or connect other accounts."
+      ],
+      "onDevice": [
+        "Your profile and the CVs you import (PDF, Word or text), jobs, fit scores, tailored CVs and cover letters, applications, follow-ups and career plans.",
+        "Contacts you save, and messages with people you saved (from e-mail or Bluesky, if you connect them).",
+        "Interview practice: spoken answers are turned into text on the device and recordings never leave it. The optional camera set-up check finds where your face is in each frame on the device, then drops the frame; nothing is saved or scored.",
+        "Your settings, and keys and app passwords you add, kept in encrypted settings or the device's secure key store. App passwords are never synced."
+      ],
+      "leaves": [
+        {
+          "to": "Job sites",
+          "what": "Searches for your target roles in the countries you choose, sent to free job sites, and to Adzuna or Reed if you add your own keys.",
+          "when": "Every few hours while the app is open, and in the background only if you turn on background refresh."
+        },
+        {
+          "to": "Public career and visa data sources",
+          "what": "Requests for public data such as the UK sponsor register, visa route rules, careers information and labour statistics (for example GOV.UK, the National Careers Service, ESCO, the World Bank and the ILO). Some requests include the role or country you are looking at.",
+          "when": "When you open or refresh those pages."
+        },
+        {
+          "to": "Sites you open in Udyoga's browser",
+          "what": "Job boards, employer sites and LinkedIn pages you open load directly from those sites. Any sign-in stays in Udyoga's own browser on your device. Udyoga can read the page you are on and, when you approve a draft, put it into one text box. It never presses Send or Submit for you.",
+          "when": "Only when you open a site in Udyoga."
+        },
+        {
+          "to": "An AI service you choose",
+          "what": "The text needed for each task, such as your profile or CV and one job advert, sent to Google Gemini, Anthropic Claude or OpenAI ChatGPT using your key or your own subscription tool on a computer, or to a local model on your own computer.",
+          "when": "When you use an AI feature. That provider's own privacy policy applies to what you send it."
+        },
+        {
+          "to": "Your e-mail provider and Bluesky",
+          "what": "Udyoga signs in with app passwords you create for it, to read and send messages with people you saved. Udyoga never stores a LinkedIn password.",
+          "when": "Only if you connect them."
+        },
+        {
+          "to": "Your n8n workflow",
+          "what": "Job leads, sent to the webhook address you enter, with the secret you set.",
+          "when": "Only if you set it up in Settings. The workflow is one you run yourself."
+        },
+        {
+          "to": "Model and update downloads",
+          "what": "Requests to download the speech models and the face-position model used in interview practice, and to check GitHub for a newer version. Nothing about you is sent.",
+          "when": "Models download only when you ask. The update check runs when the app starts unless you turn it off in Settings, under Updates."
+        },
+        {
+          "to": "GitHub and CISA (security checks)",
+          "what": "Requests for signed security advisories (GitHub) and for the public list of software flaws being used in attacks (US CISA). Nothing about you is sent.",
+          "when": "When Settings shows its security checks, at most twice a day. Switch off the threat list in Settings, under Sentinel (Watch for attacks under way). The advisories file has no switch."
+        },
+        {
+          "to": "Google (Android only)",
+          "what": "Udyoga reads text in pictures with Google's ML Kit text reader, which works on the device. Google says ML Kit may send it device and app details, performance figures and error codes for diagnostics and usage analytics. Google's disclosure does not include your pictures or their text.",
+          "when": "On Android, after you agree to use the text reader."
+        },
+        {
+          "to": "A sync server you choose",
+          "what": "Your data, encrypted on the device before it is sent. The server cannot read it.",
+          "when": "Only if you choose to sync across your devices. The server is one you run yourself; the developer does not run it."
+        }
+      ],
+      "permissions": [
+        {
+          "name": "Internet",
+          "why": "To find jobs, load public career data, open sites, use the AI service you choose, connect e-mail, download updates and models, run security checks and sync."
+        },
+        {
+          "name": "Microphone",
+          "why": "To hear your spoken answers in interview practice. Speech is turned into text on the device."
+        },
+        {
+          "name": "Camera",
+          "why": "For the optional camera set-up check before a video interview. It is off every time until you turn it on."
+        },
+        {
+          "name": "Notifications",
+          "why": "To tell you about new jobs and follow-ups that are due."
+        },
+        {
+          "name": "Run at start-up",
+          "why": "To keep background job refresh running after the phone restarts, if you turned it on."
+        },
+        {
+          "name": "Install updates",
+          "why": "To install a new version of the app that you chose to download in Settings. Android asks you first."
+        },
+        {
+          "name": "Biometric unlock",
+          "why": "To unlock the app with your fingerprint, face or device PIN, if you turn on app lock."
+        }
+      ],
+      "security": [
+        "Data on the device is encrypted. The key is held in the system's secure key store.",
+        "Synced data is end-to-end encrypted: only your devices can read it.",
+        "Android system backup is switched off for the app."
+      ],
+      "control": [
+        "Turn AI features, background refresh, connected accounts, update checks and sync on or off in Settings.",
+        "Export tailored CVs as Word documents.",
+        "On Android, uninstalling the app deletes all of its data on that device. Sync first if you want to keep it."
+      ]
+    }
+  ]
+}

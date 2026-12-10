@@ -1,0 +1,250 @@
+---
+import { hueClass, monogram } from '../lib/site';
+
+export interface Project {
+  name: string;
+  slug: string;
+  promise: string;
+  description: string;
+  platforms: string[];
+  tech: string[];
+  status: string;
+  repoUrl: string | null;
+  releasesUrl: string | null;
+  extraLinks?: { label: string; url: string }[];
+  featured: boolean;
+  private: boolean;
+}
+
+interface Props {
+  project: Project;
+  /** Compact cards drop the long description. */
+  compact?: boolean;
+  headingLevel?: 'h3' | 'h4';
+}
+
+const { project: p, compact = false, headingLevel = 'h3' } = Astro.props;
+const Heading = headingLevel;
+const headingId = `project-${p.slug}`;
+---
+
+<article class:list={['card', 'panel', 'reveal', { compact }]} aria-labelledby={headingId}>
+  <div class="card-top">
+    <span class:list={['tile', hueClass(p.slug)]} aria-hidden="true">{monogram(p.name)}</span>
+    <div class="card-title">
+      <Heading id={headingId}>{p.name}</Heading>
+      <p class="status">
+        <span class="tag">{p.status}</span>
+        {p.private && <span class="tag tag--private">Private</span>}
+      </p>
+    </div>
+  </div>
+
+  <p class="promise">{p.promise}</p>
+  {!compact && <p class="desc muted">{p.description}</p>}
+
+  <dl class="facts">
+    <div>
+      <dt>Runs on</dt>
+      <dd>{p.platforms.join(', ')}</dd>
+    </div>
+    <div>
+      <dt>Built with</dt>
+      <dd>{p.tech.join(', ')}</dd>
+    </div>
+  </dl>
+
+  {
+    p.private ? (
+      <p class="links muted">Private project: source not published.</p>
+    ) : (
+      <ul class="links" aria-label={`${p.name} links`}>
+        {p.repoUrl && (
+          <li>
+            <a href={p.repoUrl} rel="noopener">
+              Source<span class="sr-only"> code for {p.name}</span>
+            </a>
+          </li>
+        )}
+        {p.releasesUrl && (
+          <li>
+            <a href={p.releasesUrl} rel="noopener">
+              Downloads<span class="sr-only"> for {p.name}</span>
+            </a>
+          </li>
+        )}
+        {p.extraLinks?.map((l) => (
+          <li>
+            <a href={l.url} rel="noopener">
+              {l.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    )
+  }
+</article>
+
+<style>
+  .card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1.3rem 1.3rem 1.15rem;
+    height: 100%;
+    transition:
+      opacity 0.7s var(--ease),
+      transform 0.45s var(--ease),
+      border-color 0.3s ease,
+      box-shadow 0.45s var(--ease);
+  }
+
+  /* Soft glow that fades in on hover or keyboard focus inside the card. */
+  .card::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    padding: 1px;
+    background: var(--grad);
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 0.35s ease;
+    pointer-events: none;
+  }
+
+  /* Doubled class so the lift wins over the reveal's resting transform. */
+  .card.card:hover,
+  .card.card:focus-within {
+    transform: translate3d(0, -4px, 0);
+    box-shadow: var(--shadow), 0 24px 48px -28px rgb(110 231 200 / 0.45);
+  }
+
+  .card:hover::before,
+  .card:focus-within::before {
+    opacity: 1;
+  }
+
+  .card:hover .tile {
+    transform: rotate(-6deg) scale(1.06);
+  }
+
+  .card-top {
+    display: flex;
+    gap: 0.85rem;
+    align-items: center;
+  }
+
+  .tile {
+    flex: none;
+    display: inline-grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 12px;
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 1.3rem;
+    color: var(--tile);
+    background: color-mix(in srgb, var(--tile) 14%, transparent);
+    border: 1px solid color-mix(in srgb, var(--tile) 40%, transparent);
+    transition: transform 0.45s var(--ease);
+  }
+
+  .hue-0 { --tile: var(--hue-0); }
+  .hue-1 { --tile: var(--hue-1); }
+  .hue-2 { --tile: var(--hue-2); }
+  .hue-3 { --tile: var(--hue-3); }
+  .hue-4 { --tile: var(--hue-4); }
+  .hue-5 { --tile: var(--hue-5); }
+
+  .card-title :is(h3, h4) {
+    margin: 0;
+    font-size: 1.25rem;
+  }
+
+  .status {
+    margin: 0.2rem 0 0;
+    display: flex;
+    gap: 0.35rem;
+    flex-wrap: wrap;
+  }
+
+  .tag--private {
+    border-color: var(--warm);
+    color: var(--warm);
+  }
+
+  .promise {
+    margin: 0;
+    font-weight: 500;
+  }
+
+  .desc {
+    margin: 0;
+    font-size: 0.95rem;
+  }
+
+  .facts {
+    margin: 0;
+    display: grid;
+    gap: 0.35rem;
+    font-size: 0.9rem;
+    padding-top: 0.75rem;
+    border-top: 1px dashed var(--rule);
+  }
+
+  .facts div {
+    display: grid;
+    grid-template-columns: 6.5rem 1fr;
+    gap: 0.5rem;
+  }
+
+  .facts dt {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ink-soft);
+    padding-top: 0.15rem;
+  }
+
+  .facts dd {
+    margin: 0;
+  }
+
+  .links {
+    list-style: none;
+    padding: 0;
+    margin: auto 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.1rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+  }
+
+  .links li {
+    margin: 0;
+  }
+
+  p.links {
+    font-weight: 400;
+    font-size: 0.9rem;
+  }
+
+  .links a::after {
+    content: " \2197";
+    content: " \2197" / "";
+    font-weight: 400;
+  }
+
+  .compact .promise {
+    font-weight: 400;
+  }
+</style>

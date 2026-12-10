@@ -1,0 +1,21 @@
+# Dependencies and build output
+node_modules/
+dist/
+.astro/
+
+# Secrets and local settings
+.env
+.env.*
+*.local
+
+# Never commit CVs or other personal documents
+*.docx
+*.doc
+*.pdf
+
+# Editor and OS clutter
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+npm-debug.log*

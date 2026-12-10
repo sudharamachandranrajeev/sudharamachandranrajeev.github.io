@@ -1,0 +1,307 @@
+---
+import '../styles/global.css';
+import profile from '../data/profile.json';
+import { linkedinUrl } from '../lib/site';
+
+interface Props {
+  title: string;
+  description: string;
+  /** Set to false for pages search engines should skip, such as /thanks/. */
+  index?: boolean;
+}
+
+const { title, description, index = true } = Astro.props;
+const fullTitle = title === profile.name ? `${profile.name} | CV and projects` : `${title} | ${profile.name}`;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const path = Astro.url.pathname;
+
+const nav = [
+  { href: '/experience/', label: 'Experience' },
+  { href: '/projects/', label: 'Projects' },
+  { href: '/contact/', label: 'Contact' },
+];
+
+// GitHub Pages cannot send HTTP headers, so the policy goes in a meta tag.
+// Scripts, styles, images and fonts only from this site (the one script is
+// /motion.js); the form may post only to this site or the Web3Forms relay,
+// which redirects back here.
+const csp = [
+  "default-src 'none'",
+  "script-src 'self'",
+  "style-src 'self'",
+  "img-src 'self'",
+  "font-src 'self'",
+  "connect-src 'none'",
+  "form-action 'self' https://api.web3forms.com",
+  "base-uri 'none'",
+  "object-src 'none'",
+  'upgrade-insecure-requests',
+].join('; ');
+const year = new Date().getFullYear();
+---
+
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    {import.meta.env.PROD && <meta http-equiv="Content-Security-Policy" content={csp} />}
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {!index && <meta name="robots" content="noindex" />}
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#070b14" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f4f6fb" media="(prefers-color-scheme: light)" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content={profile.name} />
+    <!-- Small own script: scroll reveal only. Runs before first paint so nothing flashes. -->
+    <script is:inline src="/motion.js"></script>
+  </head>
+  <body>
+    <div class="aurora" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <header class="site-header no-print">
+      <div class="wrap header-inner">
+        <a class="brand" href="/" aria-label={`${profile.name}, home`}>
+          <span class="seal" aria-hidden="true">{profile.initials}</span>
+          <span class="brand-name">{profile.name}</span>
+        </a>
+        <nav aria-label="Main">
+          <ul class="nav-list">
+            {
+              nav.map((item) => (
+                <li>
+                  <a href={item.href} aria-current={path.startsWith(item.href) ? 'page' : undefined}>
+                    {item.label}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+
+    <footer class="site-footer no-print">
+      <div class="wrap footer-inner">
+        <div>
+          <p class="footer-name">{profile.name}</p>
+          <p class="muted">{profile.region}</p>
+        </div>
+        <ul class="footer-links" aria-label="Elsewhere">
+          {
+            linkedinUrl && (
+              <li>
+                <a href={linkedinUrl} rel="me noopener">LinkedIn</a>
+              </li>
+            )
+          }
+          <li><a href={profile.githubUrl} rel="me noopener">GitHub</a></li>
+          <li><a href="/contact/">Contact</a></li>
+          <li><a href="/privacy/">Privacy</a></li>
+        </ul>
+        <p class="footer-note muted">
+          &copy; {year} {profile.name}. This site uses no cookies, analytics or trackers.
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>
+
+<style>
+  .skip-link {
+    position: absolute;
+    left: 1rem;
+    top: -4rem;
+    z-index: 20;
+    padding: 0.6rem 1rem;
+    background: var(--accent);
+    color: var(--accent-ink);
+    border-radius: 8px;
+    font-weight: 650;
+    text-decoration: none;
+  }
+
+  .skip-link:focus {
+    top: 1rem;
+  }
+
+  main {
+    flex: 1;
+  }
+
+  main:focus {
+    outline: none;
+  }
+
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    border-bottom: 1px solid var(--rule);
+    background: color-mix(in srgb, var(--paper) 72%, transparent);
+    backdrop-filter: blur(14px) saturate(140%);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+    view-transition-name: site-header;
+  }
+
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 1.5rem;
+    flex-wrap: wrap;
+    padding-block: 0.75rem;
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .seal {
+    display: inline-grid;
+    place-items: center;
+    width: 2.3rem;
+    height: 2.3rem;
+    border-radius: 12px;
+    background: var(--grad);
+    color: var(--accent-ink);
+    font-family: var(--display);
+    font-weight: 750;
+    font-size: 0.9rem;
+    letter-spacing: 0.02em;
+    transition: transform 0.4s var(--ease);
+  }
+
+  .brand:hover .seal {
+    transform: rotate(-6deg) scale(1.05);
+  }
+
+  .brand-name {
+    font-family: var(--display);
+    font-weight: 650;
+    font-size: 1.05rem;
+    letter-spacing: -0.01em;
+  }
+
+  .nav-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+  }
+
+  .nav-list li {
+    margin: 0;
+  }
+
+  .nav-list a {
+    position: relative;
+    display: inline-block;
+    padding: 0.45rem 0.85rem;
+    border-radius: 999px;
+    color: var(--ink);
+    text-decoration: none;
+    font-weight: 550;
+    transition: background-color 0.2s ease;
+  }
+
+  .nav-list a::after {
+    content: "";
+    position: absolute;
+    left: 0.85rem;
+    right: 0.85rem;
+    bottom: 0.25rem;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--grad);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.35s var(--ease);
+  }
+
+  .nav-list a:hover::after,
+  .nav-list a[aria-current='page']::after {
+    transform: scaleX(1);
+  }
+
+  .nav-list a[aria-current='page'] {
+    background: var(--surface-2);
+  }
+
+  @media (max-width: 520px) {
+    .header-inner {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .nav-list {
+      margin-left: -0.85rem;
+    }
+  }
+
+  .site-footer {
+    border-top: 1px solid var(--rule);
+    background: color-mix(in srgb, var(--paper) 80%, transparent);
+    margin-top: 2rem;
+  }
+
+  .footer-inner {
+    display: grid;
+    gap: 1rem 2rem;
+    grid-template-columns: 1fr auto;
+    padding-block: 2rem 2.5rem;
+    align-items: start;
+  }
+
+  .footer-inner p {
+    margin: 0;
+  }
+
+  .footer-name {
+    font-family: var(--display);
+    font-weight: 650;
+    font-size: 1.05rem;
+  }
+
+  .footer-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.25rem;
+  }
+
+  .footer-links li {
+    margin: 0;
+  }
+
+  .footer-note {
+    grid-column: 1 / -1;
+    font-size: 0.9rem;
+  }
+
+  @media (max-width: 600px) {
+    .footer-inner {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

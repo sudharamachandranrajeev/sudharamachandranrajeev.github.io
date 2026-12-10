@@ -1,0 +1,228 @@
+{
+  "summary": [
+    "Degree-qualified mechanical engineer with more than eleven years of experience across healthcare administration, enterprise systems and engineering, in the UK, the UAE and India. I now work as a Higher Clerical Officer in the public health and social care sector, running clinics across hospital sites, managing waiting lists, handling patient communication and producing service reports from the electronic patient record.",
+    "My strength in every sector has been the same: finding where a process loses time or accuracy, understanding how it really works rather than how it is supposed to, and rebuilding it so the gain lasts. I have done this with hospital clinic capacity, with ERP onboarding for new users, and with international procurement and customs paperwork.",
+    "I work comfortably with clinicians, engineers, suppliers and the public, and I explain technical detail in plain language. Outside work I design and release privacy-first software: health records, admin and career tools and personal finance apps that keep people's data on their own devices."
+  ],
+  "keySkills": [
+    "Clinic and waiting-list management",
+    "Electronic patient records (Epic Hyperspace)",
+    "Capacity modelling and forecasting",
+    "Management reporting",
+    "ERP implementation and user training",
+    "Process improvement",
+    "Records management and data protection",
+    "Plain-language communication"
+  ],
+  "skillGroups": [
+    {
+      "title": "Healthcare administration",
+      "items": [
+        "Clinic and provider management across several sites",
+        "Waiting-list management and prioritisation",
+        "Booking, cancellation and discharge tracking",
+        "Patient communication and interpreter liaison",
+        "Service reporting"
+      ]
+    },
+    {
+      "title": "Electronic patient records",
+      "items": [
+        "Epic Hyperspace, including work-queue orders from authorised referrals",
+        "Cogito Slicer Dicer reporting",
+        "Patient Administration System (PAS)",
+        "Superuser during an electronic patient record go-live"
+      ]
+    },
+    {
+      "title": "Data, records and reporting",
+      "items": [
+        "Capacity modelling and forecasting",
+        "Activity tracking and statistics",
+        "Advanced Excel and Power BI",
+        "Records management: retention, role-based access and secure disposal"
+      ]
+    },
+    {
+      "title": "Business and ERP systems",
+      "items": [
+        "Oracle E-Business Suite (Inventory): implementation support and training",
+        "Oracle Fusion based finance, procurement and HR",
+        "eProcurement and ERP document control"
+      ]
+    },
+    {
+      "title": "Engineering",
+      "items": [
+        "HVACR: cooling towers, heat exchangers, adiabatic and data-centre cooling",
+        "On-site investigation and performance assessment",
+        "AutoCAD Mechanical and P&ID drawings",
+        "Technical reports and tender documents"
+      ]
+    },
+    {
+      "title": "Software and digital",
+      "items": [
+        "Product design and plain-English specifications",
+        "Flutter, Rust, Tauri, TypeScript and Python apps, built with AI-assisted development",
+        "HL7 FHIR health data",
+        "End-to-end encrypted sync and local-first data",
+        "Git, GitHub Actions and release automation"
+      ]
+    }
+  ],
+  "experience": [
+    {
+      "tier": 1,
+      "title": "Higher Clerical Officer",
+      "sector": "Public health and social care sector",
+      "context": "Nurse-led community service",
+      "location": "Northern Ireland, UK",
+      "start": "Jun 2024",
+      "end": "Present",
+      "tenureNote": "Higher Clerical Officer since Apr 2026, after joining the sector as a Clerical Officer in Jun 2024.",
+      "achievements": [
+        "Clinics run across hospital sites",
+        "Superuser for an EPR go-live",
+        "Shorter waits, fewer wasted slots"
+      ],
+      "keyPoints": [
+        "Run clinics for clinicians across hospital sites, and manage the waiting list by clinical urgency and clinician availability.",
+        "Built an operational toolkit: a pseudonymised workbook for waiting-list tracking, capacity modelling and forecasting, plus telephone scripts for consistent patient contact.",
+        "Superuser during an electronic patient record go-live, supporting colleagues through adoption and escalating genuine system defects."
+      ],
+      "points": [
+        "Run clinics for clinicians across hospital sites: appointments, correspondence and patient advice.",
+        "Place orders into electronic patient record work queues from authorised referrals, and manage the waiting list by clinical urgency and clinician availability.",
+        "Built an operational toolkit for the service: a pseudonymised workbook for waiting-list tracking, capacity modelling and forecasting, plus telephone scripts and answerphone guidance for consistent patient contact.",
+        "Forecast clinic capacity against clinician availability, so shortfalls are seen in advance rather than reported afterwards.",
+        "Produce management reports with Cogito Slicer Dicer in Epic Hyperspace to support service decisions.",
+        "Superuser during an electronic patient record go-live: resolved day-to-day issues, supported colleagues through adoption and escalated genuine system defects to the implementation team.",
+        "Arrange interpreters so that service users whose first language is not English have equal access.",
+        "Manage departmental stock and ordering through eProcurement, and supported the local roll-out of a new Oracle Fusion based finance, procurement and HR system."
+      ],
+      "earlier": {
+        "title": "Clerical Officer",
+        "context": "Acute hospital assessment unit",
+        "start": "Jun 2024",
+        "end": "Mar 2026",
+        "points": [
+          "Introduced a tracking system for short-notice appointments, with direct liaison between departments, which cut waiting times and substantially reduced wasted appointment slots.",
+          "Managed clinics and several providers in a fast-paced unit, prioritising a fast-changing waiting list against patient flow and same-day urgent cases, using Epic Hyperspace, PAS and the regional electronic care record."
+        ]
+      }
+    },
+    {
+      "tier": 1,
+      "title": "Applications and Sales Engineer, HVACR",
+      "sector": "Industrial HVACR engineering sector",
+      "context": "",
+      "location": "United Arab Emirates",
+      "start": "May 2021",
+      "end": "Nov 2022",
+      "tenureNote": "",
+      "achievements": [
+        "Measurable procurement savings",
+        "UAE and Saudi Arabia markets",
+        "On-site diagnosis of cooling plant"
+      ],
+      "keyPoints": [
+        "Set up a vendor management process with existing system tools that brought measurable procurement savings by cutting customs clearance delays.",
+        "Point of contact for clients on faults, tenders and live projects across the UAE and Saudi Arabia, growing sales through lasting relationships.",
+        "Investigated performance and installation issues on site, from cooling towers and heat exchangers to data-centre cooling."
+      ],
+      "points": [
+        "Point of contact for existing and new clients on faults, tenders and live projects across the UAE and Saudi Arabia, growing sales in those markets through lasting client relationships.",
+        "Investigated performance and installation issues on site (cooling towers, heat exchangers, adiabatic energy-efficient equipment and data-centre cooling), gathering evidence in a structured way before diagnosing.",
+        "Set up a vendor management process with the system tools already in place, bringing measurable procurement savings by cutting customs clearance delays and confirming specifications at first contact.",
+        "Worked with site inspection teams and senior management to align project requirements with technical specifications, and resolved disputes over scope and standards.",
+        "Prepared technical service reports, proposals and tender documents, and kept project files."
+      ]
+    },
+    {
+      "tier": 2,
+      "title": "Engineering Assistant",
+      "sector": "Mechanical engineering sector",
+      "context": "",
+      "location": "India",
+      "start": "Feb 2019",
+      "end": "Mar 2021",
+      "points": [
+        "Engineering support to project delivery, keeping technical files, purchase orders and quotations accurate and easy to find."
+      ]
+    },
+    {
+      "tier": 2,
+      "title": "Assistant Consultant, Oracle E-Business Suite",
+      "sector": "Enterprise software consultancy sector",
+      "context": "Inventory module",
+      "location": "India",
+      "start": "Feb 2017",
+      "end": "Jan 2019",
+      "points": [
+        "Supported customers through implementation of the Inventory module, with training built around the transactions each user actually needed."
+      ]
+    },
+    {
+      "tier": 2,
+      "title": "Site Supervisor",
+      "sector": "Engineering services sector",
+      "context": "",
+      "location": "India",
+      "start": "Jul 2015",
+      "end": "Feb 2017",
+      "points": [
+        "Checked installations against approved AutoCAD Mechanical and P&ID drawings, and raised deviations from specification."
+      ]
+    },
+    {
+      "tier": 3,
+      "title": "Pipe Fitter",
+      "sector": "Industrial fabrication sector",
+      "context": "",
+      "location": "United Kingdom",
+      "start": "May 2023",
+      "end": "May 2024",
+      "points": []
+    }
+  ],
+  "education": [
+    {
+      "title": "BE Mechanical Engineering",
+      "detail": "Dr. Bhim Rao Ambedkar University, India",
+      "years": "2011 to 2015"
+    },
+    {
+      "title": "Higher Secondary Education: Mathematics and Computer Science",
+      "detail": "India. UK equivalent: A levels",
+      "years": ""
+    },
+    {
+      "title": "Secondary School Leaving Certificate",
+      "detail": "India. UK equivalent: GCSEs, including Mathematics and English",
+      "years": ""
+    }
+  ],
+  "educationNote": "UK ENIC statement of comparability available on request.",
+  "development": [
+    "Working towards Oracle Fusion Cloud HCM certification through Oracle MyLearn, building on hands-on Oracle E-Business Suite and Oracle Fusion experience.",
+    "Building working knowledge of the Epic electronic patient record beyond the needs of the current post, with the aim of moving into health informatics and EPR support.",
+    "Designing and releasing open-source software, including an HL7 FHIR electronic health record and local-first, encrypted apps for Android, Windows and Linux."
+  ],
+  "systems": [
+    "Epic Hyperspace",
+    "Cogito Slicer Dicer",
+    "PAS",
+    "Datix",
+    "Oracle E-Business Suite",
+    "Oracle Fusion",
+    "eProcurement",
+    "Microsoft 365",
+    "Excel (advanced)",
+    "SharePoint",
+    "Power BI",
+    "AutoCAD Mechanical",
+    "P&ID"
+  ],
+  "languages": "Fluent English, the working language throughout my career in the UK, the UAE and India."
+}

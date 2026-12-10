@@ -1,0 +1,58 @@
+---
+import Base from '../layouts/Base.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import projects from '../data/projects.json';
+import profile from '../data/profile.json';
+
+const featured = projects.filter((p) => p.featured);
+const others = projects.filter((p) => !p.featured);
+---
+
+<Base
+  title="Projects"
+  description="Open-source software designed and released by Rajeev Sudharamachandran: health records, admin, career, finance and privacy-first tools."
+>
+  <section class="section intro" aria-labelledby="page-title">
+    <div class="wrap">
+      <p class="eyebrow">Projects</p>
+      <h1 id="page-title"><span class="grad-text">Software I design and build</span></h1>
+      <div class="prose">
+        <p class="lede">
+          I build tools for problems I meet at work and at home: clinic admin, health records, careers and money.
+          Most keep data on the user's own devices, encrypted, with no accounts or tracking.
+        </p>
+        <p class="muted">
+          Everything except one private project is open source on <a href={profile.githubUrl} rel="noopener">GitHub</a>, with downloads on each project's releases page.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="featured-title">
+    <div class="wrap">
+      <h2 id="featured-title" class="accent-heading reveal">Featured</h2>
+      <div class="grid">
+        {featured.map((p) => <ProjectCard project={p} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="others-title">
+    <div class="wrap">
+      <h2 id="others-title" class="accent-heading reveal">More projects</h2>
+      <div class="grid">
+        {others.map((p) => <ProjectCard project={p} compact />)}
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .intro {
+    padding-bottom: 1rem;
+  }
+
+  h2 {
+    margin-bottom: 1.5rem;
+  }
+</style>

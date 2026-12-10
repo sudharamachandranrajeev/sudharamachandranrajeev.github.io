@@ -1,0 +1,19 @@
+{
+  "name": "Rajeev Sudharamachandran",
+  "initials": "RS",
+  "role": "Healthcare administration, electronic patient records and business systems",
+  "region": "Northern Ireland, UK",
+  "availability": "Open to roles in health informatics, EPR support and business systems, and to relocation.",
+  "tagline": "I find where a process loses time or accuracy, and rebuild it so the gain lasts: in hospital clinics, ERP roll-outs and the software I design.",
+  "siteUrl": "https://www.rajeevsudharamachandran.com",
+  "linkedinUrl": "https://www.linkedin.com/in/rajeevsudharamachandran/",
+  "githubUrl": "https://github.com/sudharamachandranrajeev",
+  "formAccessKey": "REPLACE_WITH_WEB3FORMS_ACCESS_KEY",
+  "formEndpoint": "https://api.web3forms.com/submit",
+  "highlights": [
+    { "figure": "11+", "label": "years across healthcare, enterprise systems and engineering" },
+    { "figure": "Clinics", "label": "run across hospital sites, with waiting lists and capacity forecasts" },
+    { "figure": "Savings", "label": "measurable, in procurement, from a vendor process I set up" },
+    { "figure": "24", "label": "open-source software projects published" }
+  ]
+}

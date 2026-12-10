@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="Page not found" description="This page does not exist." index={false}>
+  <section class="section" aria-labelledby="page-title">
+    <div class="wrap prose">
+      <p class="eyebrow">Error 404</p>
+      <h1 id="page-title"><span class="grad-text">This page is not here</span></h1>
+      <p class="lede">The link may be old, or the address may have a typing mistake.</p>
+      <div class="btn-row">
+        <a class="btn" href="/">Home page</a>
+        <a class="btn btn--ghost" href="/projects/">Projects</a>
+        <a class="btn btn--ghost" href="/privacy/">Privacy policies</a>
+      </div>
+    </div>
+  </section>
+</Base>

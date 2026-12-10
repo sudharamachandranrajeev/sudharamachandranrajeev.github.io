@@ -1,0 +1,491 @@
+[
+  {
+    "name": "Arogya",
+    "slug": "arogya-health-records-ehr",
+    "promise": "An open-source electronic health record that cuts everyday waste in outpatient and community clinics.",
+    "description": "Built around how clinic staff really work: the day's list in one place, the whole chart on one screen, and referrals and appointment slots that do not go missing. It runs on your own server and staff use it in a web browser. Pre-release: not certified and not for real patient data yet.",
+    "platforms": [
+      "Web browser",
+      "Self-hosted server"
+    ],
+    "tech": [
+      "TypeScript",
+      "Node.js",
+      "HL7 FHIR",
+      "Docker"
+    ],
+    "status": "Pre-release",
+    "repoUrl": "https://github.com/sudharamachandranrajeev/arogya-health-records-ehr",
+    "releasesUrl": "https://github.com/sudharamachandranrajeev/arogya-health-records-ehr/releases",
+    "featured": true,
+    "private": false
+  },
+  {
+    "name": "Clinic Efficiency Manager",
+    "slug": "clinic-efficiency-manager",
+    "promise": "A spreadsheet dashboard that shows a community clinic's waiting list, lost appointments and staff time in one place.",
+    "description": "Admin staff record referrals, appointments, discharges and staffing. The workbook shows who to book next and tracks waiting times, demand, missed appointments and outcomes against targets, with twelve months of trends. It holds pseudonymised reference codes only, never patient details. This is a private project, so it is described here without a link.",
+    "platforms": [
+      "Spreadsheet (Excel)"
+    ],
+    "tech": [
+      "Python",
+      "Excel"
+    ],
+    "status": "Stable",
+    "repoUrl": null,
+    "releasesUrl": null,
+    "featured": true,
+    "private": true
+  },
+  {
+    "name": "Sachiva",
+    "slug": "sachiva-admin-assistant",
+    "promise": "A calm desk assistant for admin work: what to do next, why, and reminders that keep going until it is done.",
+    "description": "Ranks your jobs, says in plain words why one comes first, and keeps reminding you until each is finished. Built for confidential settings: it holds reference codes only and warns you if something you type looks like personal details. Notes are read on your device.",
+    "platforms": [
+      "Windows",
+      "Linux",
+      "Android"
+    ],
+    "tech": [
+      "Rust",
+      "Tauri",
+      "Svelte",
+      "TypeScript"
+    ],
+    "status": "Alpha",
+    "repoUrl": "https://github.com/sudharamachandranrajeev/sachiva-admin-assistant",
+    "releasesUrl": "https://github.com/sudharamachandranrajeev/sachiva-admin-assistant/releases",
+    "featured": true,
+    "private": false
+  },
+  {
+    "name": "Brahma and Adisthanam",
+    "slug": "brahma-life-suite",
+    "promise": "A family of private personal apps with one sign-in, sharing an encrypted core and a sync server you own.",
+    "description": "Brahma brings seven apps (money, career, property, cars, learning, shopping and social media) under one dashboard, each with its own encrypted database on the device. Adisthanam turns a computer you own into their sync server with one command. Devices encrypt data before sending it, so the server stores it but cannot read it.",
+    "platforms": [
+      "Android",
+      "Windows",
+      "Linux",
+      "Home server"
+    ],
+    "tech": [
+      "Flutter",
+      "Dart",
+      "TypeScript",
+      "End-to-end encryption"
+    ],
+    "status": "Early releases",
+    "repoUrl": "https://github.com/sudharamachandranrajeev/brahma-life-suite",
+    "releasesUrl": "https://github.com/sudharamachandranrajeev/brahma-life-suite/releases",
+    "extraLinks": [
+      {
+        "label": "Adisthanam source",
+        "url": "https://github.com/sudharamachandranrajeev/adisthanam-home-server"
+      }
+    ],
+    "featured": true,
+    "private": false
+  },
+  {
+    "name": "Udyoga",
+    "slug": "udyoga-career-manager",
+    "promise": "A career coach and job-search organiser: matched openings, tailored CVs, applications and interview practice.",
+    "description": "Finds openings for your target roles, gives each an honest fit score, and rewords your CV and cover letter for one advert using only your real experience. Every application sits on a board, and spoken interview practice runs on the device. Data is encrypted on the device; AI features use a provider you choose.",
+    "platforms": [
+      "Android",
+      "Windows",
+      "Linux"
+    ],
+    "tech": [
+      "Flutter",
+      "Dart",
+      "On-device speech"
+    ],
+    "status": "Test releases",
+    "repoUrl": "https://github.com/sudharamachandranrajeev/udyoga-career-manager",
+    "releasesUrl": "https://github.com/sudharamachandranrajeev/udyoga-career-manager/releases",
+    "featured": true,
+    "private": false
+  },
+  {
+    "name": "Artha",
+    "slug": "artha-personal-finance",
+    "promise": "All your money in one private place: accounts, spending, bills and investments, on your phone and computer.",
+    "description": "Imports bank statements in many formats, checks them against the statement's own balances and spots duplicates and transfers. Shows investments, bills and a 90-day forecast, with proper accounting reports. Everything is encrypted on the device, sync through your own server is optional, and AI help is optional and only ever suggests.",
+    "platforms": [
+      "Android",
+      "Windows",
+      "Linux"
+    ],
+    "tech": [
+      "Flutter",
+      "Dart",
+      "Encrypted SQLite"
+    ],
+    "status": "Beta",
+    "repoUrl": "https://github.com/sudharamachandranrajeev/artha-personal-finance",
+    "releasesUrl": "https://github.com/sudharamachandranrajeev/artha-personal-finance/releases",
+    "featured": true,
+    "private": false
+  },
+  {
+    "name": "Arogya Swasthya",
+    "slug": "arogya-swasthya-personal-health",
+    "promise": "Keep your own and your family's health records private and in one place for life.",
+    "description": "Conditions, medicines, allergies, procedures, vaccines and test results for you and the people you look after, kept on your own device.",
+    "platforms": [
+      "Windows",
+      "Linux",
+      "Android"
+    ],
+    "tech": [
+      "Rust",
+      "Tauri",
+      "Svelte"
+    ],
+    "status": "Alpha",
+    "repoUrl": "https://github.com/sudharamachandranrajeev/arogya-swasthya-personal-health",
+    "releasesUrl": "https://github.com/sudharamachandranrajeev/arogya-swasthya-personal-health/releases",
+    "featured": false,
+    "private": false
+  },
+  {
+    "name": "Vidya",
+    "slug": "vidya-learning-manager",
+    "promise": "A calm study companion that turns a big learning goal into small daily steps.",
+    "description": "Plans, topic pages, quizzes, flashcards that come back before you forget, interview drills and a job-readiness view. No account and no internet needed.",
+    "platforms": [
+      "Android",
+      "Windows",
+      "Linux"
+    ],
+    "tech": [
+      "Flutter",
+      "Dart"
+    ],
+    "status": "Test releases",
+    "repoUrl": "https://github.com/sudharamachandranrajeev/vidya-learning-manager",
+    "releasesUrl": "https://github.com/sudharamachandranrajeev/vidya-learning-manager/releases",
+    "featured": false,
+    "private": false
+  },
+  {
+    "name": "Pariksha",
+    "slug": "pariksha-interview-kit",
+    "promise": "A shared on-device interview engine and motion design kit used by Udyoga and Vidya.",
+    "description": "Fix the interviewer once and both apps get the fix, and scores mean the same thing in both.",
+    "platforms": [
+      "Library for Android, Windows and Linux apps"
+    ],
+    "tech": [
+      "Flutter",
+      "Dart"
+    ],
+    "status": "Early",
+    "repoUrl": "https://github.com/sudharamachandranrajeev/pariksha-interview-kit",
+    "releasesUrl": null,
+    "featured": false,
+    "private": false
+  },
+  {
+    "name": "Samriddhi",
+    "slug": "samriddhi-wealth-manager",
+    "promise": "A calm, honest picture of your wealth, with a nudge towards the one step that would help most.",
+    "description": "Explains every figure and suggestion in plain words, so you learn as you go. Data stays on your devices, encrypted. Guidance, not regulated financial advice.",
+    "platforms": [
+      "Windows",
+      "Linux",
+      "Android"
+    ],
+    "tech": [
+      "Rust",
+      "Tauri",
+      "Svelte"
+    ],
+    "status": "Alpha",
+    "repoUrl": "https://github.com/sudharamachandranrajeev/samriddhi-wealth-manager",
+    "releasesUrl": "https://github.com/sudharamachandranrajeev/samriddhi-wealth-manager/releases",
+    "featured": false,
+    "private": false
+  },
+  {
+    "name": "Nithya",
+    "slug": "nithya-design-framework",
+    "promise": "One design framework for two app runtimes, built from a single design-token file.",
+    "description": "A menu of design kits and reusable patterns. One command copies the chosen kit and themes into an app. A clean-room research project.",
+    "platforms": [
+      "Developer tool"
+    ],
+    "tech": [
+      "Flutter",
+      "Tauri",
+      "Design tokens"
+    ],
+    "status": "Research",
+    "repoUrl": "https://github.com/sudharamachandranrajeev/nithya-design-framework",
+    "releasesUrl": null,
+    "featured": false,
+    "private": false
+  },
+  {
+    "name": "Sangraha",
+    "slug": "sangraha-repo-manager",
+    "promise": "One place to look after all your code repositories: health, security, releases and chores.",
+    "description": "Reads the online repositories and the copies on your computer together, and lists what needs you first: failing checks, security alerts and changes that never got pushed.",
+    "platforms": [
+      "Windows",
+      "Linux"
+    ],
+    "tech": [
+      "Rust",
+      "Tauri",
+      "Svelte"
+    ],
+    "status": "Early",
+    "repoUrl": "https://github.com/sudharamachandranrajeev/sangraha-repo-manager",
+    "releasesUrl": null,
+    "featured": false,
+    "private": false
+  },
+  {
+    "name": "Setu",
+    "slug": "setu-sync-manager",
+    "promise": "Choose exactly which files and folders sync between your computers, and which way they go.",
+    "description": "Shows both computers side by side, lets you set a direction on any folder or file, and previews every change before anything happens. Built on the open-source Syncthing engine over a private network.",
+    "platforms": [
+      "Windows",
+      "Linux"
+    ],
+    "tech": [
+      "Rust",
+      "Go",
+      "Tauri",
+      "Svelte",
+      "Syncthing"
+    ],
+    "status": "Alpha",
+    "repoUrl": "https://github.com/sudharamachandranrajeev/setu-sync-manager",
+    "releasesUrl": "https://github.com/sudharamachandranrajeev/setu-sync-manager/releases",
+    "featured": false,
+    "private": false
+  },
+  {
+    "name": "Kosha",
+    "slug": "kosha-sync-manager",
+    "promise": "Sync folders across devices through your own small server, with files encrypted before they leave.",
+    "description": "For devices that are rarely switched on at the same time: each sends its changes to one server and picks up the others' changes from there. The server keeps only the list of files; the encrypted contents are stored in free cloud storage.",
+    "platforms": [
+      "Windows",
+      "Linux"
+    ],
+    "tech": [
+      "Rust",
+      "Tauri",
+      "Svelte"
+    ],
+    "status": "Alpha",
+    "repoUrl": "https://github.com/sudharamachandranrajeev/kosha-sync-manager",
+    "releasesUrl": "https://github.com/sudharamachandranrajeev/kosha-sync-manager/releases",
+    "featured": false,
+    "private": false
+  },
+  {
+    "name": "Senapati",
+    "slug": "senapati-agent-commander",
+    "promise": "A Windows terminal for running several AI coding agents and local models from one place.",
+    "description": "Drives coding agents through their own command-line tools, with delegation plans and chat alerts, and never touches their login tokens.",
+    "platforms": [
+      "Windows"
+    ],
+    "tech": [
+      "Rust",
+      "TypeScript",
+      "Python"
+    ],
+    "status": "Early",
+    "repoUrl": "https://github.com/sudharamachandranrajeev/senapati-agent-commander",
+    "releasesUrl": null,
+    "featured": false,
+    "private": false
+  },
+  {
+    "name": "Gaṇanā",
+    "slug": "ganana-ai-usage-tracker",
+    "promise": "Track AI tool usage, cost and limits, with every number explained in plain words.",
+    "description": "Reads the usage records that AI coding tools already keep on your computer. Every figure has a ? that says what it means.",
+    "platforms": [
+      "Windows",
+      "Linux",
+      "macOS"
+    ],
+    "tech": [
+      "Rust",
+      "Tauri",
+      "Svelte"
+    ],
+    "status": "Early",
+    "repoUrl": "https://github.com/sudharamachandranrajeev/ganana-ai-usage-tracker",
+    "releasesUrl": "https://github.com/sudharamachandranrajeev/ganana-ai-usage-tracker/releases",
+    "featured": false,
+    "private": false
+  },
+  {
+    "name": "Shabda",
+    "slug": "shabda-windows-sound-fixer",
+    "promise": "Find common Windows sound problems and apply community-verified fixes safely.",
+    "description": "Checks the usual causes in seconds, then offers fixes in order, from the gentlest to the most invasive. Covers 28 common problems.",
+    "platforms": [
+      "Windows"
+    ],
+    "tech": [
+      "C#",
+      ".NET",
+      "PowerShell"
+    ],
+    "status": "Early",
+    "repoUrl": "https://github.com/sudharamachandranrajeev/shabda-windows-sound-fixer",
+    "releasesUrl": "https://github.com/sudharamachandranrajeev/shabda-windows-sound-fixer/releases",
+    "featured": false,
+    "private": false
+  },
+  {
+    "name": "Bhandara",
+    "slug": "bhandara-storage-monitor",
+    "promise": "A storage monitor that shows every drive, how much space is left and what is using it.",
+    "description": "Includes disk health checks, and changes nothing except a file or folder you choose to delete. Comes as a desktop bar ring, a tray icon and a dashboard app.",
+    "platforms": [
+      "Linux",
+      "Windows",
+      "Android"
+    ],
+    "tech": [
+      "Rust",
+      "Tauri",
+      "Svelte"
+    ],
+    "status": "Alpha",
+    "repoUrl": "https://github.com/sudharamachandranrajeev/bhandara-storage-monitor",
+    "releasesUrl": "https://github.com/sudharamachandranrajeev/bhandara-storage-monitor/releases",
+    "featured": false,
+    "private": false
+  },
+  {
+    "name": "Bahya Nireekshana",
+    "slug": "bahya-nireekshana-network-monitor",
+    "promise": "Network monitoring that counts your data use on your own devices and warns before a plan runs out.",
+    "description": "For anyone on a capped mobile or broadband plan, or who wants to know where their data goes. It keeps the history on the device.",
+    "platforms": [
+      "Linux",
+      "Windows",
+      "Android"
+    ],
+    "tech": [
+      "Flutter",
+      "Dart",
+      "Python"
+    ],
+    "status": "Early",
+    "repoUrl": "https://github.com/sudharamachandranrajeev/bahya-nireekshana-network-monitor",
+    "releasesUrl": "https://github.com/sudharamachandranrajeev/bahya-nireekshana-network-monitor/releases",
+    "featured": false,
+    "private": false
+  },
+  {
+    "name": "Granthālaya",
+    "slug": "granthalaya-retro-reader",
+    "promise": "A retro reader: a daily newspaper that shows how well each story is sourced, and a library with calm, paper-like pages.",
+    "description": "The newspaper is printed fresh each day from open, public news sources. The library keeps your books on a shelf.",
+    "platforms": [
+      "Windows",
+      "Linux",
+      "macOS",
+      "Android"
+    ],
+    "tech": [
+      "Rust",
+      "Tauri",
+      "Svelte",
+      "TypeScript"
+    ],
+    "status": "Early",
+    "repoUrl": "https://github.com/sudharamachandranrajeev/granthalaya-retro-reader",
+    "releasesUrl": "https://github.com/sudharamachandranrajeev/granthalaya-retro-reader/releases",
+    "featured": false,
+    "private": false
+  },
+  {
+    "name": "Mantri",
+    "slug": "mantri-voice-control",
+    "promise": "Always-listening, fully local voice control for the Linux desktop.",
+    "description": "Speech recognition runs on your own computer, so nothing you say goes online. It acts only on sentences that start with the word \"Mantri\".",
+    "platforms": [
+      "Linux"
+    ],
+    "tech": [
+      "Python",
+      "QML"
+    ],
+    "status": "Early",
+    "repoUrl": "https://github.com/sudharamachandranrajeev/mantri-voice-control",
+    "releasesUrl": null,
+    "featured": false,
+    "private": false
+  },
+  {
+    "name": "Griha",
+    "slug": "griha-home-launcher",
+    "promise": "A calm, private Android home screen that does not track you.",
+    "description": "Six 3D themes, a themed lock screen, photo stickers and in-app updates.",
+    "platforms": [
+      "Android"
+    ],
+    "tech": [
+      "Kotlin"
+    ],
+    "status": "Beta",
+    "repoUrl": "https://github.com/sudharamachandranrajeev/griha-home-launcher",
+    "releasesUrl": "https://github.com/sudharamachandranrajeev/griha-home-launcher/releases",
+    "featured": false,
+    "private": false
+  },
+  {
+    "name": "Brahma OS",
+    "slug": "brahma-os",
+    "promise": "A Linux desktop edition that turns a PC into a Brahma device, with atomic updates.",
+    "description": "An Arch Linux base with image-based, all-or-nothing updates. An early developer preview, not for everyday use yet.",
+    "platforms": [
+      "PC (x86-64)"
+    ],
+    "tech": [
+      "Arch Linux",
+      "bootc",
+      "Shell"
+    ],
+    "status": "Developer preview",
+    "repoUrl": "https://github.com/sudharamachandranrajeev/brahma-os",
+    "releasesUrl": null,
+    "featured": false,
+    "private": false
+  },
+  {
+    "name": "Pratirupa",
+    "slug": "pratirupa-linux-setup",
+    "promise": "Set up a new Linux computer like a tuned one, with a single command.",
+    "description": "Replays apps, settings, services, themes and home-made tools, tiered by distribution. Anything that cannot work on your system is skipped with a note, never forced.",
+    "platforms": [
+      "Linux"
+    ],
+    "tech": [
+      "Shell",
+      "Lua"
+    ],
+    "status": "Alpha",
+    "repoUrl": "https://github.com/sudharamachandranrajeev/pratirupa-linux-setup",
+    "releasesUrl": "https://github.com/sudharamachandranrajeev/pratirupa-linux-setup/releases",
+    "featured": false,
+    "private": false
+  }
+]

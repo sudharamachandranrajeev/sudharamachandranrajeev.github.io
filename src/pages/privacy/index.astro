@@ -1,0 +1,96 @@
+---
+import Base from '../../layouts/Base.astro';
+import privacy from '../../data/privacy.json';
+---
+
+<Base
+  title="Privacy"
+  description="Privacy notice for this website, and privacy policies for each app."
+>
+  <section class="section" aria-labelledby="page-title">
+    <div class="wrap prose">
+      <p class="eyebrow">Privacy</p>
+      <h1 id="page-title"><span class="grad-text">Privacy</span></h1>
+      <p class="updated">Last updated: {privacy.lastUpdated}</p>
+
+      <h2 id="website">This website</h2>
+      <ul>
+        <li>This website sets no cookies and uses no analytics, adverts, trackers or outside scripts.</li>
+        <li>
+          It is hosted on GitHub Pages. Like any web host, GitHub may record technical details such as your IP
+          address when your browser asks for a page, to run and protect the service.
+        </li>
+      </ul>
+
+      <h3 id="contact-form">The contact form</h3>
+      <ul>
+        <li>
+          <strong>Who is responsible:</strong> {privacy.developer}, is the data controller for messages sent through
+          the <a href="/contact/">contact form</a>.
+        </li>
+        <li>
+          <strong>What is collected:</strong> your name, e-mail address, the topic you pick and your message. Nothing
+          else is asked for, and please do not include health or financial details.
+        </li>
+        <li>
+          <strong>Why, and the legal basis:</strong> only to read and reply to your message. The legal basis under UK
+          GDPR is your consent, which you give by ticking the box on the form. You can withdraw it at any time by
+          asking for your message to be deleted.
+        </li>
+        <li>
+          <strong>Who handles it for me:</strong> two services act as processors. Web3Forms, a form service based in
+          the United States, receives the form and passes it on by e-mail. My e-mail provider then stores that e-mail
+          so I can read and answer it. Your details are not shared with anyone except these services, and are never
+          used for marketing.
+        </li>
+        <li>
+          <strong>Transfer outside the UK:</strong> because Web3Forms is in the United States, your message is sent
+          there. It is protected in transit by HTTPS.
+        </li>
+        <li>
+          <strong>How long it is kept:</strong> messages are deleted within 12 months of the last reply, or sooner if
+          you ask.
+        </li>
+        <li>
+          <strong>Your rights:</strong> you can ask to see, correct or delete what I hold about you by sending a
+          message through the <a href="/contact/">contact form</a>. If you are unhappy with how your data is handled,
+          you can complain to the Information Commissioner's Office at{' '}
+          <a href="https://ico.org.uk/make-a-complaint/">ico.org.uk</a>.
+        </li>
+      </ul>
+
+      <h2 id="apps">App privacy policies</h2>
+      <p>Each app has its own policy, which says exactly what it stores and what, if anything, leaves your device.</p>
+      <ul class="policy-list">
+        {
+          privacy.apps.map((a) => (
+            <li>
+              <a href={`/privacy/${a.slug}/`}>{a.name} privacy policy</a>
+              <span class="muted"> &middot; {a.what}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .updated {
+    font-family: var(--mono);
+    font-size: 0.9rem;
+    color: var(--ink-soft);
+  }
+
+  h2 {
+    margin-top: 2.25rem;
+  }
+
+  h3 {
+    margin-top: 1.5rem;
+  }
+
+  .policy-list {
+    padding-left: 1.1rem;
+  }
+</style>

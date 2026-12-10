@@ -1,0 +1,289 @@
+---
+import Base from '../layouts/Base.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import profile from '../data/profile.json';
+import career from '../data/career.json';
+import projects from '../data/projects.json';
+import { linkedinUrl } from '../lib/site';
+
+const featured = projects.filter((p) => p.featured);
+const keyRoles = career.experience.filter((j) => j.tier === 1);
+---
+
+<Base title={profile.name} description={`${profile.name}: ${profile.role}. ${profile.tagline}`}>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <div class="hero-text">
+        <p class="eyebrow">Curriculum vitae &middot; {profile.region}</p>
+        <h1 id="hero-title"><span class="grad-text">{profile.name}</span></h1>
+        <p class="role">{profile.role}</p>
+        <p class="lede">{profile.tagline}</p>
+        <div class="btn-row">
+          <a class="btn" href="/experience/">Read my experience</a>
+          <a class="btn btn--ghost" href="/contact/">Contact me</a>
+          {
+            linkedinUrl && (
+              <a class="btn btn--ghost" href={linkedinUrl} rel="me noopener">
+                LinkedIn
+              </a>
+            )
+          }
+        </div>
+      </div>
+
+      <aside class="glance panel" aria-labelledby="glance-title">
+        <h2 id="glance-title" class="glance-title">At a glance</h2>
+        <dl>
+          {
+            profile.highlights.map((h) => (
+              <div class="glance-row">
+                <dt class:list={[{ word: !/\d/.test(h.figure) }]}>
+                  <span class="grad-text">{h.figure}</span>
+                </dt>
+                <dd>{h.label}</dd>
+              </div>
+            ))
+          }
+        </dl>
+        <p class="glance-note muted">{profile.availability}</p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="roles-title">
+    <div class="wrap">
+      <div class="reveal">
+        <p class="eyebrow">01 &middot; Career highlights</p>
+        <h2 id="roles-title" class="accent-heading">Roles that shaped my work</h2>
+      </div>
+      <div class="roles">
+        {
+          keyRoles.map((job) => (
+            <article class="role-card panel reveal">
+              <p class="role-dates">
+                {job.start} &ndash; {job.end}
+              </p>
+              <h3>{job.title}</h3>
+              <p class="role-where">
+                {job.sector} &middot; {job.location}
+              </p>
+              <ul class="chips role-wins" aria-label="Highlights">
+                {job.achievements?.map((a) => (
+                  <li>
+                    <span class="chip chip--accent">{a}</span>
+                  </li>
+                ))}
+              </ul>
+              <ul class="role-points">
+                {job.keyPoints?.map((pt) => (
+                  <li>{pt}</li>
+                ))}
+              </ul>
+            </article>
+          ))
+        }
+      </div>
+      <p class="reveal"><a href="/experience/">Full career history, education and skills</a></p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="skills-title">
+    <div class="wrap">
+      <div class="reveal">
+        <p class="eyebrow">02 &middot; Strengths</p>
+        <h2 id="skills-title" class="accent-heading">Key skills</h2>
+      </div>
+      <ul class="chips skills stagger reveal">
+        {career.keySkills.map((s) => <li><span class="chip">{s}</span></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="featured-title">
+    <div class="wrap">
+      <div class="reveal">
+        <p class="eyebrow">03 &middot; Work I have built</p>
+        <h2 id="featured-title" class="accent-heading">Featured projects</h2>
+        <p class="lede">
+          Software I have designed and released in my own time. Most of it keeps people's data on their own
+          devices, encrypted.
+        </p>
+      </div>
+      <div class="grid featured">
+        {featured.map((p) => <ProjectCard project={p} />)}
+      </div>
+      <p class="more"><a class="btn btn--ghost" href="/projects/">See all {projects.length} projects</a></p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero {
+    padding-block: clamp(3rem, 2rem + 5vw, 6.5rem) clamp(2rem, 1.5rem + 3vw, 4rem);
+  }
+
+  .hero-grid {
+    display: grid;
+    gap: clamp(2rem, 4vw, 3.5rem);
+    grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+    align-items: center;
+  }
+
+  @media (max-width: 880px) {
+    .hero-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  h1 {
+    margin-bottom: 0.3em;
+    padding-bottom: 0.05em;
+  }
+
+  /* The hero rises in once on load; no JavaScript involved. */
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-text > *,
+    .glance {
+      animation: rise 0.8s var(--ease) both;
+    }
+
+    .hero-text > :nth-child(2) { animation-delay: 60ms; }
+    .hero-text > :nth-child(3) { animation-delay: 120ms; }
+    .hero-text > :nth-child(4) { animation-delay: 180ms; }
+    .hero-text > :nth-child(5) { animation-delay: 240ms; }
+    .glance { animation-delay: 200ms; }
+  }
+
+  .role {
+    font-family: var(--mono);
+    font-size: 0.92rem;
+    color: var(--accent);
+    margin-bottom: 1.25rem;
+  }
+
+  .lede {
+    margin-bottom: 1.9rem;
+  }
+
+  .glance {
+    padding: 1.5rem 1.6rem;
+  }
+
+  .glance-title {
+    font-size: 0.8rem;
+    font-family: var(--mono);
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--ink-soft);
+  }
+
+  .glance dl {
+    margin: 0;
+  }
+
+  .glance-row {
+    display: grid;
+    grid-template-columns: 5.6rem 1fr;
+    gap: 0.85rem;
+    align-items: baseline;
+    padding-block: 0.7rem;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .glance-row dt {
+    font-family: var(--display);
+    font-size: 1.75rem;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+  }
+
+  /* Word figures (no number) sit smaller so they fit the figure column. */
+  .glance-row dt.word {
+    font-size: 1.15rem;
+    letter-spacing: -0.01em;
+  }
+
+  .glance-row dd {
+    margin: 0;
+    font-size: 0.95rem;
+  }
+
+  .glance-note {
+    margin: 1rem 0 0;
+    font-size: 0.9rem;
+  }
+
+  /* Tier 1 roles: two large cards side by side. */
+  .roles {
+    display: grid;
+    gap: var(--gap);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));
+    margin: 1.75rem 0 1.5rem;
+  }
+
+  .role-card {
+    position: relative;
+    padding: 1.6rem 1.6rem 1.2rem;
+    overflow: hidden;
+  }
+
+  .role-card::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 3px;
+    background: var(--grad);
+  }
+
+  .roles > .reveal:nth-child(2) {
+    transition-delay: 120ms;
+  }
+
+  .role-dates {
+    font-family: var(--mono);
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+    margin-bottom: 0.4rem;
+  }
+
+  .role-card h3 {
+    font-size: clamp(1.3rem, 1.15rem + 0.6vw, 1.6rem);
+    margin-bottom: 0.2rem;
+  }
+
+  .role-where {
+    color: var(--warm);
+    font-weight: 550;
+    font-size: 0.95rem;
+    margin-bottom: 1rem;
+  }
+
+  .role-wins {
+    margin-bottom: 1.1rem;
+  }
+
+  .role-points {
+    margin: 0;
+    font-size: 0.97rem;
+  }
+
+  .skills {
+    max-width: 62rem;
+    margin-top: 1.5rem;
+  }
+
+  .skills .chip {
+    font-size: 0.95rem;
+    padding: 0.42rem 0.9rem;
+  }
+
+  .featured {
+    margin-top: 1.75rem;
+  }
+
+  .more {
+    margin-top: 2rem;
+  }
+</style>

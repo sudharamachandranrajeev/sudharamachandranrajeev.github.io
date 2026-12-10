@@ -1,0 +1,249 @@
+---
+// One template for every app privacy policy. The facts for each app live in
+// src/data/privacy.json; add an entry there to publish a new /privacy/<app>/ page.
+import Base from '../../layouts/Base.astro';
+import privacy from '../../data/privacy.json';
+import projects from '../../data/projects.json';
+
+type App = (typeof privacy.apps)[number];
+
+export function getStaticPaths() {
+  return privacy.apps.map((app) => ({ params: { app: app.slug }, props: { app } }));
+}
+
+const { app } = Astro.props as { app: App };
+const project = projects.find((p) => p.slug === app.projectSlug);
+---
+
+<Base
+  title={`${app.name} privacy policy`}
+  description={`How ${app.name}, ${app.what}, handles your information.`}
+>
+  <article class="section" aria-labelledby="page-title">
+    <div class="wrap prose">
+      <p class="eyebrow"><a href="/privacy/">Privacy</a> &middot; {app.name}</p>
+      <h1 id="page-title"><span class="grad-text">{app.name} privacy policy</span></h1>
+      <p class="updated">Last updated: {privacy.lastUpdated}</p>
+
+      <p>
+        This policy explains how {app.name}, {app.what}, handles your information on Android, Windows and Linux. {app.name} is made by {privacy.developer}.{' '}
+        {
+          project?.repoUrl && (
+            <>
+              Its source code is public on <a href={project.repoUrl}>GitHub</a>, so anyone can check what it does.
+            </>
+          )
+        }
+      </p>
+
+      <section class="summary panel" aria-labelledby="summary-title">
+        <h2 id="summary-title">In short</h2>
+        <ul>
+          {app.summary.map((s) => <li>{s}</li>)}
+        </ul>
+      </section>
+
+      <h2>What the developer collects</h2>
+      <p>
+        Nothing. The developer runs no server for {app.name}, has no account system for it, and receives no
+        personal data, usage statistics or crash reports from it. {app.name} contains no adverts and no
+        crash-reporting, analytics or tracking code of its own, and nothing is sold or shared for marketing.
+        {app.usesMlKit && <>{' '}The one outside library that reports to its maker is Google's text reader on Android, listed below.</>}
+      </p>
+
+      <h2>What {app.name} keeps on your device</h2>
+      <ul>
+        {app.onDevice.map((s) => <li>{s}</li>)}
+      </ul>
+
+      <h2>What can leave your device, and when</h2>
+      <p>Only the following. Each item goes straight from your device to the service named, never to the developer.</p>
+      <div class="table-wrap">
+        <table>
+          <caption class="sr-only">Data that can leave your device</caption>
+          <thead>
+            <tr>
+              <th scope="col">Sent to</th>
+              <th scope="col">What is sent</th>
+              <th scope="col">When</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              app.leaves.map((l) => (
+                <tr>
+                  <th scope="row">{l.to}</th>
+                  <td>{l.what}</td>
+                  <td>{l.when}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Permissions on Android</h2>
+      <dl class="perms">
+        {
+          app.permissions.map((p) => (
+            <div>
+              <dt>{p.name}</dt>
+              <dd>{p.why}</dd>
+            </div>
+          ))
+        }
+      </dl>
+
+      <h2>How your data is protected</h2>
+      <ul>
+        {app.security.map((s) => <li>{s}</li>)}
+      </ul>
+
+      <h2>Your choices</h2>
+      <ul>
+        {app.control.map((s) => <li>{s}</li>)}
+      </ul>
+      <p>
+        Because your data is stored on your own devices, you can see, change or delete it yourself in the app. The developer
+        cannot see it and has nothing to send you or delete on your behalf.
+      </p>
+
+      <h2>Children</h2>
+      <p>{app.name} is not aimed at children under 13 and does not knowingly collect any information from them.</p>
+
+      <h2>Changes to this policy</h2>
+      <p>
+        If {app.name} starts handling data differently, the developer aims to update this page before that version is
+        released, and the date at the top will change.
+      </p>
+
+      <h2>Questions</h2>
+      <p>
+        For any question about this policy or your data, send a message through the <a href="/contact/">contact form</a> and choose "A privacy question".
+      </p>
+    </div>
+  </article>
+</Base>
+
+<style>
+  .updated {
+    font-family: var(--mono);
+    font-size: 0.9rem;
+    color: var(--ink-soft);
+  }
+
+  h2 {
+    margin-top: 2.25rem;
+    font-size: clamp(1.35rem, 1.2rem + 0.6vw, 1.7rem);
+  }
+
+  .summary {
+    padding: 1.25rem 1.5rem 0.5rem;
+    margin-top: 1.5rem;
+    border-left: 4px solid var(--accent);
+  }
+
+  .summary h2 {
+    margin-top: 0;
+    font-size: 1.2rem;
+  }
+
+  .table-wrap {
+    overflow-x: auto;
+    margin-bottom: 1rem;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+  }
+
+  th,
+  td {
+    text-align: left;
+    vertical-align: top;
+    padding: 0.75rem 0.75rem 0.75rem 0;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  thead th {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ink-soft);
+    font-weight: 500;
+    border-bottom: 2px solid var(--rule-strong);
+  }
+
+  tbody th {
+    font-weight: 600;
+    width: 22%;
+  }
+
+  @media (max-width: 640px) {
+    table,
+    thead,
+    tbody,
+    tr,
+    th,
+    td {
+      display: block;
+    }
+
+    thead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+    }
+
+    tr {
+      padding: 0.75rem 0;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    th,
+    td {
+      border: 0;
+      padding: 0.2rem 0;
+    }
+
+    tbody th {
+      width: auto;
+    }
+
+    td:last-child {
+      color: var(--ink-soft);
+    }
+  }
+
+  .perms {
+    margin: 0 0 1rem;
+  }
+
+  .perms div {
+    display: grid;
+    grid-template-columns: minmax(8rem, 14rem) 1fr;
+    gap: 0.5rem 1.5rem;
+    padding-block: 0.6rem;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .perms dt {
+    font-weight: 600;
+  }
+
+  .perms dd {
+    margin: 0;
+  }
+
+  @media (max-width: 560px) {
+    .perms div {
+      grid-template-columns: 1fr;
+      gap: 0.15rem;
+    }
+  }
+</style>

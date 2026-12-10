@@ -1,0 +1,219 @@
+---
+import Base from '../layouts/Base.astro';
+import profile from '../data/profile.json';
+import { linkedinUrl, formReady } from '../lib/site';
+
+// After a successful send, the form service sends the visitor back here.
+const thanksUrl = new URL('/thanks/', Astro.site).href;
+---
+
+<Base
+  title="Contact"
+  description={`Send ${profile.name} a message about a role, a project or one of his apps.`}
+>
+  <section class="section" aria-labelledby="page-title">
+    <div class="wrap contact-grid">
+      <div class="prose">
+        <p class="eyebrow">Contact</p>
+        <h1 id="page-title"><span class="grad-text">Get in touch</span></h1>
+        <p class="lede">
+          For roles, projects, or a question about one of my apps (including privacy questions), send a message
+          here. I usually reply within a few days.
+        </p>
+        <ul class="ways">
+          {
+            linkedinUrl && (
+              <li>
+                You can also find me on{' '}
+                <a href={linkedinUrl} rel="me noopener">
+                  LinkedIn
+                </a>
+                .
+              </li>
+            )
+          }
+          <li>
+            Found a bug in an app? The fastest route is an issue on the project's <a href={profile.githubUrl} rel="noopener">GitHub page</a>.
+          </li>
+        </ul>
+      </div>
+
+      <form class="form panel" action={profile.formEndpoint} method="POST" accept-charset="UTF-8">
+        <input type="hidden" name="access_key" value={profile.formAccessKey} />
+        <input type="hidden" name="subject" value="New message from the portfolio website" />
+        <input type="hidden" name="from_name" value="Portfolio website" />
+        <input type="hidden" name="redirect" value={thanksUrl} />
+
+        <!-- Spam trap: hidden from people, filled in by bots. The form service drops messages that tick it. -->
+        <div class="trap" aria-hidden="true">
+          <label for="botcheck">Leave this box empty</label>
+          <input type="checkbox" id="botcheck" name="botcheck" tabindex="-1" autocomplete="off" />
+        </div>
+
+        {
+          !formReady && (
+            <p class="setup-note" role="note">
+              The contact form is being set up and cannot send messages yet. Please try again soon.
+            </p>
+          )
+        }
+
+        <div class="field">
+          <label for="name">Your name</label>
+          <input id="name" name="name" type="text" required maxlength="100" autocomplete="name" />
+        </div>
+
+        <div class="field">
+          <label for="email">Your e-mail address</label>
+          <input
+            id="email"
+            name="email"
+            type="email"
+            required
+            maxlength="254"
+            autocomplete="email"
+            aria-describedby="email-hint"
+          />
+          <p class="hint" id="email-hint">Only used to reply to you.</p>
+        </div>
+
+        <div class="field">
+          <label for="topic">What is it about?</label>
+          <select id="topic" name="topic" required>
+            <option value="Job or role">A job or role</option>
+            <option value="Project or collaboration">A project or collaboration</option>
+            <option value="App question">A question about one of my apps</option>
+            <option value="Privacy question">A privacy question</option>
+            <option value="Something else">Something else</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="message">Message</label>
+          <textarea
+            id="message"
+            name="message"
+            rows="7"
+            required
+            minlength="10"
+            maxlength="4000"
+            aria-describedby="message-hint"></textarea>
+          <p class="hint" id="message-hint">Up to 4,000 characters. Please do not include health or financial details.</p>
+        </div>
+
+        <div class="field consent">
+          <input id="consent" name="consent" type="checkbox" value="yes" required />
+          <label for="consent">
+            I agree that my name, e-mail address and message are sent through the Web3Forms form service to {profile.name}, only so he can reply. See the <a href="/privacy/#contact-form">website privacy notice</a>.
+          </label>
+        </div>
+
+        <button class="btn" type="submit" disabled={!formReady}>Send message</button>
+      </form>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .contact-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: start;
+  }
+
+  @media (max-width: 860px) {
+    .contact-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .ways {
+    padding-left: 1.1rem;
+  }
+
+  .form {
+    padding: clamp(1.25rem, 3vw, 2rem);
+    display: grid;
+    gap: 1.15rem;
+  }
+
+  .field {
+    display: grid;
+    gap: 0.35rem;
+  }
+
+  label {
+    font-weight: 600;
+  }
+
+  input[type='text'],
+  input[type='email'],
+  select,
+  textarea {
+    width: 100%;
+    font: inherit;
+    color: var(--ink);
+    background: var(--paper);
+    border: 1.5px solid var(--rule-strong);
+    border-radius: 8px;
+    padding: 0.65rem 0.75rem;
+  }
+
+  textarea {
+    resize: vertical;
+    min-height: 9rem;
+  }
+
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    border-color: var(--accent);
+  }
+
+  .hint {
+    margin: 0;
+    font-size: 0.88rem;
+    color: var(--ink-soft);
+  }
+
+  .consent {
+    grid-template-columns: auto 1fr;
+    align-items: start;
+    gap: 0.7rem;
+  }
+
+  .consent input {
+    width: 1.2rem;
+    height: 1.2rem;
+    margin-top: 0.2rem;
+    accent-color: var(--accent);
+  }
+
+  .consent label {
+    font-weight: 400;
+    font-size: 0.93rem;
+  }
+
+  .trap {
+    display: none;
+  }
+
+  .setup-note {
+    margin: 0;
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+    background: var(--warm-soft);
+    border: 1px solid var(--warm);
+    font-size: 0.93rem;
+  }
+
+  button[disabled] {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
+  button {
+    justify-self: start;
+  }
+</style>
