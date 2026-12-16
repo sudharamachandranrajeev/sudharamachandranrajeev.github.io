@@ -118,11 +118,12 @@ const headingId = `project-${p.slug}`;
     pointer-events: none;
   }
 
-  /* Doubled class so the lift wins over the reveal's resting transform. */
+  /* Doubled class so the lift wins over the reveal's resting transform.
+     Themes can change the lift and shadow with the two tokens. */
   .card.card:hover,
   .card.card:focus-within {
-    transform: translate3d(0, -4px, 0);
-    box-shadow: var(--shadow), 0 24px 48px -28px rgb(110 231 200 / 0.45);
+    transform: var(--card-lift, translate3d(0, -4px, 0));
+    box-shadow: var(--card-hover-shadow);
   }
 
   .card:hover::before,
@@ -131,7 +132,7 @@ const headingId = `project-${p.slug}`;
   }
 
   .card:hover .tile {
-    transform: rotate(-6deg) scale(1.06);
+    transform: var(--tile-hover, rotate(-6deg) scale(1.06));
   }
 
   .card-top {

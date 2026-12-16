@@ -1,0 +1,844 @@
+---
+// Architect 3D home hero. Layers of glass panels, wireframe cubes, a floor
+// grid and red accent squares sit at different depths (CSS 3D: perspective,
+// preserve-3d, translateZ). /depth.js only sets --px, --py (pointer, -1..1)
+// and --sy (scroll, px) on the stage; without it the scene is simply still.
+import Portrait from '../../components/Portrait.astro';
+import profile from '../../data/profile.json';
+import site from '../../data/site.json';
+import { linkedinUrl } from '../../lib/site';
+
+const faces = [1, 2, 3, 4, 5, 6];
+const mosaic = Array.from({ length: 24 }, (_, i) => i);
+const shards = Array.from({ length: 14 }, (_, i) => i);
+---
+
+<section class="ah" aria-labelledby="hero-title" data-stage>
+  <!-- Back scene: purely decorative, behind the text. -->
+  <div class="ah-scene" aria-hidden="true">
+    <div class="ah-build">
+      <div class="floor"></div>
+      <div class="beam beam-1"></div>
+      <div class="beam beam-2"></div>
+      <div class="beam beam-3"></div>
+      <div class="beam beam-4"></div>
+      <div class="gp gp-1 lines"><i class="rs"></i></div>
+      <div class="gp gp-2 dots"></div>
+      <div class="gp gp-3 bars"></div>
+      <div class="gp gp-4 dark"></div>
+      <div class="gp gp-5 lines"></div>
+      <div class="gp gp-6"><i class="rs"></i></div>
+      <div class="gp gp-7 plan"></div>
+      <div class="gp gp-8 dots"></div>
+      <div class="gp gp-9 dark"></div>
+      <div class="cw cw-1"><div class="cube spin">{faces.map(() => <i />)}</div></div>
+      <div class="cw cw-2"><div class="cube">{faces.map(() => <i />)}</div></div>
+      <div class="cw cw-3"><div class="cube solid">{faces.map(() => <i />)}</div></div>
+      <div class="cw cw-4"><div class="cube spin-slow">{faces.map(() => <i />)}</div></div>
+      <div class="mosaic">{mosaic.map(() => <i />)}</div>
+      <i class="rs rs-1"></i>
+      <i class="rs rs-2"></i>
+      <i class="rs rs-3"></i>
+    </div>
+  </div>
+
+  <div class="wrap ah-grid">
+    <p class="stack stack-tl" aria-hidden="true"><span>Process</span><span>Data</span><span>Delivery</span></p>
+    <p class="stack stack-tr" aria-hidden="true"><span>Clinics</span><span>Systems</span><span>Software</span></p>
+
+    <div class="ah-title">
+      <h1 id="hero-title">
+        <span class="ah-name"><i class="rs" aria-hidden="true"></i>{profile.name}</span><span class="sr-only">: </span>
+        <span class="ah-head">
+          <span class="ln">Systems</span>
+          <span class="ln">that save</span>
+          <span class="ln">time<i class="dot" aria-hidden="true"></i></span>
+        </span>
+      </h1>
+    </div>
+
+    <div class="ah-figure">
+      {
+        site.photo ? (
+          <div class="frame">
+            <div class="photo">
+              <Portrait sizes="(max-width: 900px) 72vw, 360px" />
+            </div>
+            <div class="shards" aria-hidden="true">
+              {shards.map(() => (
+                <i />
+              ))}
+            </div>
+          </div>
+        ) : (
+          <div class="tower" aria-hidden="true">
+            <div class="slab slab-1" />
+            <div class="slab slab-2" />
+            <div class="slab slab-3" />
+            <div class="slab slab-4" />
+            <div class="cw cw-t">
+              <div class="cube spin-slow">
+                {faces.map(() => (
+                  <i />
+                ))}
+              </div>
+            </div>
+            <i class="rs rs-t" />
+          </div>
+        )
+      }
+      <!-- Pieces in front of the portrait; they move with it at every size. -->
+      <div class="fx" aria-hidden="true">
+        <div class="gp gp-f1 lines"></div>
+        <div class="gp gp-f2"><i class="rs"></i></div>
+        <div class="cw cw-f"><div class="cube">{faces.map(() => <i />)}</div></div>
+        <i class="rs rs-f"></i>
+      </div>
+    </div>
+
+    <div class="ah-copy">
+      <p class="eyebrow">Curriculum vitae &middot; {profile.region}</p>
+      <p class="ah-role">{profile.role}</p>
+      <p class="ah-lede">{profile.tagline}</p>
+      <div class="btn-row">
+        <a class="btn" href="/experience/">Read my experience</a>
+        <a class="btn btn--ghost" href="/contact/">Contact me</a>
+        {
+          linkedinUrl && (
+            <a class="btn btn--ghost" href={linkedinUrl} rel="me noopener">
+              LinkedIn
+            </a>
+          )
+        }
+      </div>
+    </div>
+
+    <p class="stack stack-bl" aria-hidden="true"><span>Concept</span><span>to impact</span></p>
+    <p class="stack stack-br" aria-hidden="true"><span>Scroll</span><i class="cue"></i></p>
+  </div>
+
+</section>
+
+<section class="ah-glance" aria-labelledby="glance-title">
+  <div class="wrap">
+    <h2 id="glance-title" class="sr-only">At a glance</h2>
+    <dl class="tiles">
+      {
+        profile.highlights.map((h, i) => (
+          <div class="tile panel">
+            <span class="tile-no" aria-hidden="true">0{i + 1}</span>
+            <dt class:list={[{ word: !/\d/.test(h.figure) }]}>{h.figure}</dt>
+            <dd>{h.label}</dd>
+          </div>
+        ))
+      }
+    </dl>
+    <p class="availability"><i class="rs" aria-hidden="true"></i>{profile.availability}</p>
+  </div>
+</section>
+
+<style>
+  /* ---------- Stage ---------- */
+
+  .ah {
+    --red: #c8102e;
+    --glass-edge: rgb(255 255 255 / 0.95);
+    position: relative;
+    overflow: clip;
+    isolation: isolate;
+    perspective: 1300px;
+    perspective-origin: 50% 38%;
+    padding-block: clamp(1.25rem, 3vw, 2.25rem) clamp(1.5rem, 3vw, 2.5rem);
+    min-height: min(calc(100svh - 4rem), 900px);
+    display: flex;
+    align-items: stretch;
+  }
+
+  .ah-scene {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    transform-style: preserve-3d;
+    /* Pointer tilts the whole scene a few degrees; layers at different depths
+       then shift by different amounts, which is the parallax. Scrolling lets
+       the scene lag behind the text. */
+    transform: rotateX(calc(var(--py, 0) * -3.5deg)) rotateY(calc(var(--px, 0) * 5deg));
+    translate: 0 calc(var(--sy, 0) * 0.28px);
+  }
+
+  .ah-build {
+    position: absolute;
+    inset: 0;
+    transform-style: preserve-3d;
+  }
+
+  /* ---------- Floor grid ---------- */
+
+  .floor {
+    position: absolute;
+    left: -30%;
+    right: -30%;
+    bottom: -6%;
+    height: 70%;
+    transform-origin: 50% 100%;
+    transform: rotateX(80deg);
+    background:
+      linear-gradient(rgb(17 17 17 / 0.14) 1px, transparent 1px) 0 0 / 64px 64px,
+      linear-gradient(90deg, rgb(17 17 17 / 0.14) 1px, transparent 1px) 0 0 / 64px 64px;
+    -webkit-mask-image: linear-gradient(to top, #000 10%, transparent 85%);
+    mask-image: linear-gradient(to top, #000 10%, transparent 85%);
+  }
+
+  /* Thin scaffold lines rising out of the floor. */
+  .beam {
+    position: absolute;
+    width: 1px;
+    background: linear-gradient(to bottom, transparent, rgb(17 17 17 / 0.3) 20%, rgb(17 17 17 / 0.3) 80%, transparent);
+  }
+
+  .beam-1 { left: 34%; top: 2%; height: 80%; transform: translateZ(-260px); }
+  .beam-2 { left: 63%; top: 0; height: 70%; transform: translateZ(-340px); }
+  .beam-3 { left: 47%; top: -4%; height: 46%; transform: translateZ(-120px); }
+  .beam-4 { left: 20%; top: 8%; height: 60%; transform: translateZ(-420px); }
+
+  /* ---------- Glass panels ---------- */
+
+  .gp {
+    position: absolute;
+    border: 1px solid var(--glass-edge);
+    background: linear-gradient(150deg, rgb(255 255 255 / 0.82), rgb(255 255 255 / 0.28));
+    box-shadow:
+      0 0 0 1px rgb(17 17 17 / 0.07),
+      inset 0 1px 0 #ffffff,
+      0 40px 60px -36px rgb(0 0 0 / 0.42);
+  }
+
+  .gp::before {
+    content: "";
+    position: absolute;
+    inset: 12%;
+  }
+
+  .gp.lines::before {
+    background: repeating-linear-gradient(90deg, rgb(17 17 17 / 0.16) 0 1px, transparent 1px 12px);
+  }
+
+  .gp.dots::before {
+    background: radial-gradient(circle, rgb(17 17 17 / 0.3) 1px, transparent 1.6px) 0 0 / 10px 10px;
+  }
+
+  .gp.bars::before {
+    inset: auto 12% 12%;
+    height: 55%;
+    background:
+      linear-gradient(#1a1a1a, #1a1a1a) 0% 100% / 12% 40% no-repeat,
+      linear-gradient(#6b6b6b, #6b6b6b) 22% 100% / 12% 70% no-repeat,
+      linear-gradient(#1a1a1a, #1a1a1a) 44% 100% / 12% 55% no-repeat,
+      linear-gradient(#c8102e, #c8102e) 66% 100% / 12% 90% no-repeat,
+      linear-gradient(#9a9a9a, #9a9a9a) 88% 100% / 12% 30% no-repeat;
+  }
+
+  .gp.plan::before {
+    background:
+      linear-gradient(rgb(17 17 17 / 0.5), rgb(17 17 17 / 0.5)) 0 30% / 100% 1px no-repeat,
+      linear-gradient(rgb(17 17 17 / 0.5), rgb(17 17 17 / 0.5)) 40% 0 / 1px 100% no-repeat,
+      linear-gradient(rgb(17 17 17 / 0.5), rgb(17 17 17 / 0.5)) 70% 0 / 1px 60% no-repeat,
+      linear-gradient(rgb(17 17 17 / 0.5), rgb(17 17 17 / 0.5)) 0 75% / 70% 1px no-repeat;
+    border: 1px solid rgb(17 17 17 / 0.5);
+  }
+
+  .gp.dark {
+    background: linear-gradient(150deg, #262626, #0d0d0d);
+    border-color: #2b2b2b;
+  }
+
+  .gp.dark::before {
+    inset: 14%;
+    background:
+      repeating-linear-gradient(0deg, rgb(255 255 255 / 0.22) 0 1px, transparent 1px 9px),
+      linear-gradient(90deg, rgb(255 255 255 / 0.12), transparent);
+  }
+
+  .gp-1 { left: 31%; top: 6%; width: 15%; height: 30%; transform: translateZ(-220px) rotateY(24deg); }
+  .gp-2 { left: 57%; top: 10%; width: 12%; height: 20%; transform: translateZ(-160px) rotateY(-26deg); }
+  .gp-3 { left: 29%; top: 55%; width: 13%; height: 24%; transform: translateZ(-90px) rotateY(28deg); }
+  .gp-4 { left: 24%; top: 74%; width: 9%; height: 14%; transform: translateZ(-60px) rotateY(26deg); }
+  .gp-5 { left: 70%; top: 2%; width: 20%; height: 26%; transform: translateZ(-380px) rotateY(-14deg); }
+  .gp-6 { left: 3%; top: 22%; width: 16%; height: 34%; transform: translateZ(-420px) rotateY(18deg); }
+  .gp-7 { left: 75%; top: 50%; width: 16%; height: 30%; transform: translateZ(-300px) rotateY(-20deg); }
+  .gp-8 { left: 9%; top: 62%; width: 12%; height: 22%; transform: translateZ(-240px) rotateY(16deg); }
+  .gp-9 { left: 44%; top: 2%; width: 7%; height: 12%; transform: translateZ(-300px) rotateY(10deg); }
+
+  /* Front pieces overlap the edges of the portrait. */
+  .fx {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    transform-style: preserve-3d;
+    translate: calc(var(--px, 0) * 10px) calc(var(--py, 0) * 8px + var(--sy, 0) * -0.1px);
+  }
+
+  .fx > * {
+    position: absolute;
+  }
+
+  .gp-f1 { left: -14%; bottom: 6%; width: 30%; height: 18%; transform: translateZ(90px) rotateY(28deg); opacity: 0.92; }
+  .gp-f2 { left: -8%; top: -7%; width: 22%; height: 14%; transform: translateZ(110px) rotateY(30deg); opacity: 0.94; }
+
+  /* ---------- Red accent squares ---------- */
+
+  .rs {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    background: var(--red);
+  }
+
+  .gp > .rs {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+  }
+
+  .ah-build > .rs {
+    position: absolute;
+  }
+
+  .rs-1 { left: 28%; top: 30%; width: 14px; height: 14px; transform: translateZ(-80px); }
+  .rs-2 { left: 66%; top: 44%; width: 9px; height: 9px; transform: translateZ(-200px); }
+  .rs-3 { left: 52%; top: 88%; width: 12px; height: 12px; transform: translateZ(-40px); }
+  .rs-f { right: -6%; bottom: 10%; width: 16px; height: 16px; transform: translateZ(140px); }
+
+  /* ---------- Wireframe cubes ---------- */
+
+  .cw {
+    position: absolute;
+    width: var(--s);
+    height: var(--s);
+    transform-style: preserve-3d;
+  }
+
+  .cube {
+    position: absolute;
+    inset: 0;
+    transform-style: preserve-3d;
+    transform: rotateX(-24deg) rotateY(38deg);
+  }
+
+  .cube i {
+    position: absolute;
+    inset: 0;
+    border: 1px solid rgb(17 17 17 / 0.5);
+    background: rgb(255 255 255 / 0.06);
+  }
+
+  .cube i:nth-child(1) { transform: translateZ(calc(var(--s) / 2)); }
+  .cube i:nth-child(2) { transform: rotateY(180deg) translateZ(calc(var(--s) / 2)); }
+  .cube i:nth-child(3) { transform: rotateY(90deg) translateZ(calc(var(--s) / 2)); }
+  .cube i:nth-child(4) { transform: rotateY(-90deg) translateZ(calc(var(--s) / 2)); }
+  .cube i:nth-child(5) { transform: rotateX(90deg) translateZ(calc(var(--s) / 2)); }
+  .cube i:nth-child(6) { transform: rotateX(-90deg) translateZ(calc(var(--s) / 2)); }
+
+  .cube.solid i {
+    background: #c8102e;
+    border-color: #8e0b20;
+  }
+
+  .cube.solid i:nth-child(5) {
+    background: #e0324d;
+  }
+
+  .cube.solid i:nth-child(3),
+  .cube.solid i:nth-child(4) {
+    background: #9e0c24;
+  }
+
+  .cw-1 { --s: 110px; left: 22%; top: 8%; transform: translateZ(-140px); }
+  .cw-2 { --s: 70px; left: 70%; top: 76%; transform: translateZ(-60px); }
+  .cw-3 { --s: 22px; left: 57%; top: 6%; transform: translateZ(-100px); }
+  .cw-4 { --s: 160px; left: 82%; top: 30%; transform: translateZ(-460px); }
+  .cw-f { --s: 54px; right: -6%; bottom: -12%; transform: translateZ(100px); }
+
+  /* ---------- Mosaic block (voxel shards) ---------- */
+
+  .mosaic {
+    position: absolute;
+    left: 37%;
+    top: 22%;
+    display: grid;
+    grid-template-columns: repeat(4, 16px);
+    gap: 3px;
+    transform: translateZ(-30px) rotateY(20deg);
+  }
+
+  .mosaic i {
+    width: 16px;
+    height: 16px;
+    background: #1d1d1d;
+  }
+
+  .mosaic i:nth-child(3n) { background: #8a8a87; }
+  .mosaic i:nth-child(5n) { background: rgb(255 255 255 / 0.9); box-shadow: 0 0 0 1px rgb(17 17 17 / 0.15); }
+  .mosaic i:nth-child(7n) { background: transparent; }
+  .mosaic i:nth-child(11) { background: #c8102e; }
+
+  /* ---------- Content grid ---------- */
+
+  .ah-grid {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 0.82fr) minmax(0, 1.2fr);
+    grid-template-rows: auto 1fr auto;
+    grid-template-areas:
+      "tl . tr"
+      "copy figure title"
+      "bl . br";
+    gap: 1.25rem clamp(1.5rem, 3vw, 3rem);
+    align-items: center;
+  }
+
+  /* Uppercase word stacks in the corners (decorative). */
+  .stack {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    font-family: var(--sans);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    line-height: 1.55;
+    text-transform: uppercase;
+    color: #3a3a38;
+  }
+
+  .stack-tl { grid-area: tl; align-self: start; }
+  .stack-tr { grid-area: tr; align-self: start; justify-self: end; text-align: right; }
+  .stack-bl { grid-area: bl; align-self: end; }
+  .stack-br { grid-area: br; align-self: end; justify-self: end; align-items: flex-end; }
+
+  .cue {
+    display: block;
+    width: 1px;
+    height: 2.5rem;
+    margin-top: 0.4rem;
+    margin-right: 1.5rem;
+    background: linear-gradient(#111111, transparent);
+  }
+
+  /* ---------- Headline ---------- */
+
+  .ah-title {
+    grid-area: title;
+    perspective: 1000px;
+  }
+
+  h1 {
+    margin: 0;
+    text-shadow: none;
+    font-size: inherit;
+  }
+
+  .ah-name {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-bottom: 1.1rem;
+    font-family: var(--sans);
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    color: #111111;
+  }
+
+  .ah-name .rs {
+    flex: none;
+  }
+
+  .ah-head {
+    display: block;
+    font-size: clamp(3.4rem, 1.2rem + 6.2vw, 7.4rem);
+    line-height: 0.88;
+    color: #141414;
+    transform-origin: 0 50%;
+    transform: rotateY(-16deg) rotateX(5deg);
+    translate: calc(var(--px, 0) * -10px) calc(var(--py, 0) * -6px);
+    /* Extruded block letters: stacked grey layers, then a soft cast shadow. */
+    text-shadow:
+      1px 1px 0 #5c5c5a,
+      2px 2px 0 #646462,
+      3px 3px 0 #6d6d6b,
+      4px 4px 0 #767674,
+      5px 5px 0 #7f7f7d,
+      6px 6px 0 #888886,
+      7px 7px 0 #91918f,
+      8px 8px 0 #9a9a98,
+      9px 9px 0 #a3a3a1,
+      12px 16px 18px rgb(0 0 0 / 0.22),
+      24px 40px 44px rgb(0 0 0 / 0.16);
+  }
+
+  .ln {
+    display: block;
+    white-space: nowrap;
+  }
+
+  .dot {
+    display: inline-block;
+    width: 0.16em;
+    height: 0.16em;
+    margin-left: 0.08em;
+    background: var(--red);
+    box-shadow: 4px 4px 0 #7a0a1c;
+  }
+
+  /* ---------- Portrait or tower ---------- */
+
+  .ah-figure {
+    grid-area: figure;
+    position: relative;
+    justify-self: center;
+    width: min(100%, 22rem);
+    perspective: 900px;
+    translate: calc(var(--px, 0) * 8px) calc(var(--py, 0) * 6px);
+  }
+
+  .frame {
+    position: relative;
+    transform-style: preserve-3d;
+    transform: rotateY(-9deg) rotateX(2deg);
+    padding: 10px;
+    background: linear-gradient(150deg, rgb(255 255 255 / 0.92), rgb(255 255 255 / 0.55));
+    border: 1px solid var(--glass-edge);
+    box-shadow:
+      0 0 0 1px rgb(17 17 17 / 0.08),
+      1px 1px 0 #cfcfcb,
+      2px 2px 0 #cacac6,
+      3px 3px 0 #c5c5c1,
+      4px 4px 0 #c0c0bc,
+      5px 5px 0 #bbbbb7,
+      6px 6px 0 #b6b6b2,
+      30px 50px 70px -30px rgb(0 0 0 / 0.5);
+  }
+
+  .photo :global(picture) {
+    display: block;
+  }
+
+  .photo :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: 50% 20%;
+    filter: grayscale(1) contrast(1.08) brightness(1.06);
+  }
+
+  /* Voxel shards breaking off the portrait's left and top edges. */
+  .shards i {
+    position: absolute;
+    width: var(--w, 18px);
+    height: var(--w, 18px);
+    background: #161616;
+    transform: translateZ(var(--z, 30px));
+  }
+
+  .shards i:nth-child(1) { left: -22px; top: 14%; --w: 20px; --z: 40px; }
+  .shards i:nth-child(2) { left: -40px; top: 22%; --w: 12px; --z: 70px; background: #8a8a87; }
+  .shards i:nth-child(3) { left: -14px; top: 30%; --w: 16px; --z: 20px; }
+  .shards i:nth-child(4) { left: -52px; top: 40%; --w: 22px; --z: 90px; background: rgb(255 255 255 / 0.92); box-shadow: 0 0 0 1px rgb(17 17 17 / 0.2); }
+  .shards i:nth-child(5) { left: -26px; top: 48%; --w: 10px; --z: 50px; background: #c8102e; }
+  .shards i:nth-child(6) { left: 6px; top: -18px; --w: 14px; --z: 30px; }
+  .shards i:nth-child(7) { left: 22%; top: -30px; --w: 20px; --z: 60px; background: #5e5e5c; }
+  .shards i:nth-child(8) { left: 40%; top: -14px; --w: 10px; --z: 24px; }
+  .shards i:nth-child(9) { left: -34px; top: 60%; --w: 14px; --z: 30px; background: #3c3c3a; }
+  .shards i:nth-child(10) { left: -10px; top: 68%; --w: 8px; --z: 80px; }
+  .shards i:nth-child(11) { right: -24px; top: 12%; --w: 16px; --z: 50px; background: rgb(255 255 255 / 0.92); box-shadow: 0 0 0 1px rgb(17 17 17 / 0.2); }
+  .shards i:nth-child(12) { right: -38px; top: 20%; --w: 10px; --z: 90px; }
+  .shards i:nth-child(13) { right: -16px; bottom: 18%; --w: 20px; --z: 40px; background: #8a8a87; }
+  .shards i:nth-child(14) { left: 12%; bottom: -20px; --w: 12px; --z: 60px; background: #c8102e; }
+
+  /* No photo: an abstract glass tower in the same spot. */
+  .tower {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    transform-style: preserve-3d;
+    transform: rotateY(-22deg) rotateX(8deg);
+  }
+
+  .slab {
+    position: absolute;
+    border: 1px solid var(--glass-edge);
+    background: linear-gradient(150deg, rgb(255 255 255 / 0.85), rgb(255 255 255 / 0.3));
+    box-shadow:
+      0 0 0 1px rgb(17 17 17 / 0.08),
+      0 40px 60px -34px rgb(0 0 0 / 0.45);
+  }
+
+  .slab-1 { inset: 8% 18% 4% 10%; transform: translateZ(-80px); }
+  .slab-2 {
+    inset: 20% 6% 16% 30%;
+    transform: translateZ(-10px);
+    background:
+      repeating-linear-gradient(90deg, rgb(17 17 17 / 0.14) 0 1px, transparent 1px 14px),
+      linear-gradient(150deg, rgb(255 255 255 / 0.85), rgb(255 255 255 / 0.3));
+  }
+  .slab-3 { inset: 46% 40% 6% 4%; transform: translateZ(60px); background: linear-gradient(150deg, #262626, #0d0d0d); border-color: #2b2b2b; }
+  .slab-4 { inset: 4% 40% 66% 46%; transform: translateZ(110px); }
+
+  .cw-t { --s: 120px; left: 38%; top: 34%; transform: translateZ(40px); }
+
+  .tower > .rs-t {
+    position: absolute;
+    left: 20%;
+    top: 30%;
+    width: 18px;
+    height: 18px;
+    transform: translateZ(140px);
+  }
+
+  /* ---------- Copy ---------- */
+
+  .ah-copy {
+    grid-area: copy;
+    padding: 1.5rem 1.5rem 1.6rem;
+    background: linear-gradient(155deg, rgb(255 255 255 / 0.8), rgb(255 255 255 / 0.5));
+    border: 1px solid var(--glass-edge);
+    border-radius: 4px;
+    box-shadow:
+      0 0 0 1px rgb(17 17 17 / 0.07),
+      0 30px 50px -34px rgb(0 0 0 / 0.4);
+    -webkit-backdrop-filter: blur(12px) saturate(115%);
+    backdrop-filter: blur(12px) saturate(115%);
+  }
+
+  .ah-role {
+    font-weight: 700;
+    font-size: 1.02rem;
+    line-height: 1.4;
+    margin-bottom: 0.8rem;
+  }
+
+  .ah-lede {
+    color: var(--ink-soft);
+    font-size: 0.98rem;
+    margin-bottom: 1.4rem;
+  }
+
+  /* ---------- Load-in and slow spin (motion allowed only) ---------- */
+
+  @media (prefers-reduced-motion: no-preference) {
+    /* The scene rises into place. Opacity is faded only on flat pieces:
+       opacity below 1 on a 3D group would flatten it while it plays. */
+    .ah-build {
+      animation: ah-build 1.4s var(--ease) both;
+    }
+
+    .gp,
+    .beam,
+    .floor,
+    .mosaic,
+    .slab {
+      animation: ah-fade 1.2s var(--ease) 0.1s both;
+    }
+
+    .ah-head .ln {
+      animation: ah-line 0.9s var(--ease) both;
+    }
+
+    .ah-head .ln:nth-child(2) { animation-delay: 0.1s; }
+    .ah-head .ln:nth-child(3) { animation-delay: 0.2s; }
+
+    .ah-figure,
+    .ah-copy,
+    .ah-name {
+      animation: ah-fade 1s var(--ease) 0.2s both;
+    }
+
+    .spin {
+      animation: ah-spin 36s linear infinite;
+    }
+
+    .spin-slow {
+      animation: ah-spin 60s linear infinite reverse;
+    }
+  }
+
+  @keyframes ah-build {
+    from {
+      transform: translate3d(0, 60px, -200px) rotateX(14deg);
+    }
+  }
+
+  @keyframes ah-line {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 0.4em, 0);
+    }
+  }
+
+  @keyframes ah-fade {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @keyframes ah-spin {
+    from {
+      transform: rotateX(-24deg) rotateY(38deg);
+    }
+
+    to {
+      transform: rotateX(-24deg) rotateY(398deg);
+    }
+  }
+
+  /* ---------- Phones and narrow windows ---------- */
+
+  @media (max-width: 900px) {
+    .ah {
+      min-height: 0;
+      perspective: 900px;
+    }
+
+    .ah-grid {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      grid-template-rows: auto;
+      grid-template-areas:
+        "tl tr"
+        "title title"
+        "figure figure"
+        "copy copy"
+        "bl br";
+      row-gap: 1.75rem;
+    }
+
+    .ah-head {
+      font-size: clamp(3.1rem, 15vw, 5.6rem);
+      transform: rotateY(-12deg) rotateX(4deg);
+    }
+
+    .ah-figure {
+      width: min(74%, 20rem);
+    }
+
+    .gp-1 { left: 4%; top: 36%; width: 30%; height: 18%; }
+    .gp-2 { left: 66%; top: 40%; width: 30%; height: 14%; }
+    .gp-3 { left: 2%; top: 52%; width: 26%; height: 12%; }
+    .gp-4 { left: 72%; top: 54%; width: 20%; height: 10%; }
+    .gp-5 { left: 52%; top: 4%; width: 44%; height: 12%; }
+    .gp-6,
+    .gp-8,
+    .gp-9,
+    .beam-4,
+    .cw-4 {
+      display: none;
+    }
+    .gp-7 { left: 70%; top: 70%; width: 28%; height: 14%; }
+    .cw-1 { --s: 70px; left: 6%; top: 22%; }
+    .cw-2 { --s: 48px; left: 78%; top: 62%; }
+    .cw-3 { left: 84%; top: 30%; }
+    .mosaic { left: 8%; top: 44%; }
+    .cw-f { --s: 40px; }
+    .gp-f2 { display: none; }
+    .floor { height: 40%; }
+  }
+
+  @media (max-width: 480px) {
+    .stack {
+      font-size: 0.66rem;
+      letter-spacing: 0.16em;
+    }
+
+    .ah-copy {
+      padding: 1.2rem 1.1rem 1.3rem;
+    }
+
+    .shards i:nth-child(4),
+    .shards i:nth-child(12) {
+      display: none;
+    }
+  }
+
+  /* ---------- At a glance tiles ---------- */
+
+  .ah-glance {
+    padding-block: clamp(1rem, 2vw, 2rem) clamp(1.5rem, 3vw, 3rem);
+  }
+
+  .tiles {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    gap: var(--gap);
+    margin: 0;
+  }
+
+  .tile {
+    position: relative;
+    padding: 1.3rem 1.3rem 1.2rem;
+  }
+
+  .tile-no {
+    position: absolute;
+    top: 0.9rem;
+    right: 1rem;
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--ink-soft);
+  }
+
+  .tile dt {
+    font-family: var(--condensed);
+    font-weight: 900;
+    font-stretch: condensed;
+    font-synthesis: none;
+    text-transform: uppercase;
+    font-size: 2.9rem;
+    line-height: 1;
+    margin-bottom: 0.5rem;
+    text-shadow:
+      1px 1px 0 #a7a7a4,
+      2px 2px 0 #bcbcb9,
+      3px 3px 0 #d0d0cd;
+  }
+
+  .tile dt.word {
+    font-size: 2.1rem;
+    padding-top: 0.4rem;
+  }
+
+  .tile dd {
+    margin: 0;
+    font-size: 0.95rem;
+    color: var(--ink-soft);
+  }
+
+  .availability {
+    display: flex;
+    align-items: baseline;
+    gap: 0.7rem;
+    margin: 1.5rem 0 0;
+    font-weight: 600;
+  }
+
+  .availability .rs {
+    flex: none;
+    transform: translateY(-1px);
+  }
+
+  @media print {
+    .ah-scene,
+    .stack,
+    .shards {
+      display: none;
+    }
+
+    .ah-head,
+    .tile dt {
+      transform: none;
+      text-shadow: none;
+    }
+  }
+</style>

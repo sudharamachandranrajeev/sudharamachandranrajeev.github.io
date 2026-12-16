@@ -1,0 +1,258 @@
+/* "Architect 3D" theme: light, monochrome and architectural. Off-white paper,
+   greys and black, thin construction grid, glass panels with depth and small
+   red accent squares. The 3D hero lives in Hero.astro; /depth.js adds pointer
+   and scroll parallax. Motion uses transform and opacity only and stops under
+   reduced motion. All text colours meet WCAG AA contrast on the paper. */
+
+:root {
+  color-scheme: light;
+
+  --paper: #eeeeeb;
+  --paper-2: #f7f7f5;
+  --surface: rgb(255 255 255 / 0.62);
+  --surface-solid: #fbfbfa;
+  --surface-2: rgb(17 17 17 / 0.06);
+  --ink: #111111;
+  --ink-soft: #484846;
+  --rule: rgb(17 17 17 / 0.1);
+  --rule-strong: rgb(17 17 17 / 0.24);
+  --accent: #111111;
+  --accent-2: #a50e26;
+  --accent-3: #3d3d3d;
+  --accent-ink: #ffffff;
+  --accent-soft: rgb(17 17 17 / 0.06);
+  --red: #c8102e;
+  --warm: #a50e26;
+  --warm-soft: rgb(165 14 38 / 0.08);
+  --focus: #c8102e;
+  --shadow:
+    0 1px 0 rgb(255 255 255 / 0.95) inset,
+    0 0 0 1px rgb(17 17 17 / 0.07),
+    0 18px 36px -26px rgb(0 0 0 / 0.4);
+  --glow: 0 0 0 1px rgb(17 17 17 / 0.5), 0 16px 30px -16px rgb(0 0 0 / 0.5);
+  --grad: linear-gradient(135deg, #111111 0%, #3b3b3b 100%);
+  --selection: rgb(200 16 46 / 0.2);
+  --chip-accent-rule: rgb(17 17 17 / 0.18);
+
+  /* Hover depth for cards: lift towards the viewer on a stepped "slab" shadow. */
+  --slab:
+    0 1px 0 rgb(255 255 255 / 0.95) inset,
+    0 0 0 1px rgb(17 17 17 / 0.1),
+    1px 1px 0 #d6d6d2,
+    2px 2px 0 #d1d1cd,
+    3px 3px 0 #cbcbc7,
+    4px 4px 0 #c6c6c2,
+    5px 5px 0 #c1c1bd,
+    6px 6px 0 #bcbcb8,
+    18px 30px 44px -18px rgb(0 0 0 / 0.38);
+  --card-lift: translate3d(-6px, -6px, 0);
+  --card-hover-shadow: var(--slab);
+  --tile-hover: rotate(-4deg) scale(1.04);
+
+  --hue-0: #111111;
+  --hue-1: #a50e26;
+  --hue-2: #3d3d3d;
+  --hue-3: #555553;
+  --hue-4: #262626;
+  --hue-5: #7a0f20;
+
+  --display: "Segoe UI Variable Display", "SF Pro Display", "Helvetica Neue", system-ui, -apple-system, "Segoe UI",
+    Roboto, Arial, sans-serif;
+  --sans: "Segoe UI Variable Text", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  /* Heavy condensed display face from the visitor's own system. */
+  --condensed: Impact, Haettenschweiler, "Helvetica Neue", "Roboto Condensed", "sans-serif-condensed", "Arial Narrow",
+    "Bahnschrift", sans-serif;
+
+  --measure: 68ch;
+  --wide: 74rem;
+  --radius: 4px;
+  --gap: clamp(1rem, 2.5vw, 1.5rem);
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* ---------- Construction-grid backdrop ---------- */
+
+.arch-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(90% 60% at 50% 0%, var(--paper-2) 0%, transparent 70%),
+    linear-gradient(rgb(17 17 17 / 0.045) 1px, transparent 1px) 0 0 / 96px 96px,
+    linear-gradient(90deg, rgb(17 17 17 / 0.045) 1px, transparent 1px) 0 0 / 96px 96px,
+    var(--paper);
+}
+
+/* ---------- Type ---------- */
+
+h1,
+h2 {
+  font-family: var(--condensed);
+  font-weight: 900;
+  font-stretch: condensed;
+  font-synthesis: none;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  line-height: 0.98;
+}
+
+/* Page titles: extruded in grey layers. */
+h1 {
+  font-size: clamp(2.6rem, 1.6rem + 4vw, 5rem);
+  text-shadow:
+    1px 1px 0 #8d8d8a,
+    2px 2px 0 #9a9a97,
+    3px 3px 0 #a7a7a4,
+    4px 4px 0 #b4b4b1,
+    5px 5px 0 #c1c1be,
+    10px 16px 22px rgb(0 0 0 / 0.18);
+}
+
+h2 {
+  font-size: clamp(1.9rem, 1.4rem + 2vw, 3rem);
+  text-shadow:
+    1px 1px 0 #a7a7a4,
+    2px 2px 0 #bcbcb9,
+    3px 3px 0 #d0d0cd;
+}
+
+/* Gradient text is plain ink here, so the extrusion shadows sit behind it. */
+.grad-text {
+  background: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  color: inherit;
+}
+
+li::marker {
+  color: var(--red);
+}
+
+/* Section labels: a red square instead of a glowing dot. */
+.eyebrow {
+  color: var(--ink-soft);
+  font-weight: 600;
+}
+
+.eyebrow::before {
+  border-radius: 0;
+  background: var(--red);
+  box-shadow: none;
+}
+
+.accent-heading::after {
+  height: 4px;
+  width: 2.5rem;
+  border-radius: 0;
+  background: var(--red);
+}
+
+/* ---------- Header ---------- */
+
+:root .brand .seal {
+  position: relative;
+  border-radius: 2px;
+  background: #111111;
+  color: #ffffff;
+}
+
+:root .brand .seal::after {
+  content: "";
+  position: absolute;
+  top: -3px;
+  right: -3px;
+  width: 7px;
+  height: 7px;
+  background: var(--red);
+}
+
+/* ---------- Buttons and chips ---------- */
+
+.btn {
+  border-radius: 2px;
+  background: #111111;
+  color: #ffffff;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 0.85rem 1.3rem;
+}
+
+.btn:hover {
+  transform: translate3d(-3px, -3px, 0);
+  box-shadow: 3px 3px 0 var(--red), 6px 6px 0 rgb(17 17 17 / 0.85);
+}
+
+.btn--ghost {
+  background: rgb(255 255 255 / 0.55);
+  color: var(--ink);
+  border-color: #111111;
+}
+
+.btn--ghost:hover {
+  border-color: #111111;
+  box-shadow: 3px 3px 0 #111111;
+}
+
+.chip {
+  border-radius: 2px;
+  background: rgb(255 255 255 / 0.6);
+}
+
+.chip:hover {
+  border-color: #111111;
+}
+
+.tag {
+  border-radius: 2px;
+}
+
+/* ---------- Glass panels with depth ---------- */
+
+.panel {
+  background: linear-gradient(155deg, rgb(255 255 255 / 0.86), rgb(255 255 255 / 0.5));
+  border: 1px solid rgb(255 255 255 / 0.95);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  -webkit-backdrop-filter: blur(10px) saturate(115%);
+  backdrop-filter: blur(10px) saturate(115%);
+}
+
+/* Higher specificity than the scroll reveal, so hover depth always shows. */
+:root .panel.panel {
+  transition:
+    opacity 0.7s var(--ease),
+    transform 0.45s var(--ease),
+    box-shadow 0.45s var(--ease);
+}
+
+:root .panel.panel:not(form):hover,
+:root .panel.panel:not(form):focus-within {
+  transform: var(--card-lift);
+  box-shadow: var(--slab);
+}
+
+/* ---------- Motion ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Sections tip up into place, as if rising from a plan view. */
+  .motion .reveal {
+    transform: perspective(900px) translate3d(0, 36px, 0) rotateX(9deg);
+    transform-origin: 50% 100%;
+  }
+}
+
+@media print {
+  h1,
+  h2 {
+    text-shadow: none;
+  }
+
+  .panel {
+    backdrop-filter: none;
+    box-shadow: none;
+  }
+}

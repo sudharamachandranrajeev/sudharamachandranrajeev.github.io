@@ -1,0 +1,153 @@
+---
+// Calm home hero: plain introduction on the left, a quiet profile card on the right.
+import Portrait from '../../components/Portrait.astro';
+import profile from '../../data/profile.json';
+import site from '../../data/site.json';
+import { linkedinUrl } from '../../lib/site';
+---
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap hero-grid">
+    <div class="hero-text">
+      <p class="eyebrow">Curriculum vitae &middot; {profile.region}</p>
+      <h1 id="hero-title">{profile.name}</h1>
+      <p class="role">{profile.role}</p>
+      <p class="lede">{profile.tagline}</p>
+      <div class="btn-row">
+        <a class="btn" href="/experience/">Read my experience</a>
+        <a class="btn btn--ghost" href="/contact/">Contact me</a>
+        {
+          linkedinUrl && (
+            <a class="btn btn--ghost" href={linkedinUrl} rel="me noopener">
+              LinkedIn
+            </a>
+          )
+        }
+      </div>
+    </div>
+
+    <aside class="card panel" aria-labelledby="glance-title">
+      {
+        site.photo && (
+          <div class="photo">
+            <Portrait sizes="(max-width: 880px) 40vw, 200px" />
+          </div>
+        )
+      }
+      <h2 id="glance-title" class="glance-title">At a glance</h2>
+      <dl>
+        {
+          profile.highlights.map((h) => (
+            <div class="row">
+              <dt>{h.figure}</dt>
+              <dd>{h.label}</dd>
+            </div>
+          ))
+        }
+      </dl>
+      <p class="note">{profile.availability}</p>
+    </aside>
+  </div>
+</section>
+
+<style>
+  .hero {
+    padding-block: clamp(3rem, 2rem + 5vw, 6rem) clamp(2rem, 1.5rem + 3vw, 3.5rem);
+    background: #ffffff;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .hero-grid {
+    display: grid;
+    gap: clamp(2rem, 5vw, 4.5rem);
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    align-items: start;
+  }
+
+  @media (max-width: 880px) {
+    .hero-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  h1 {
+    margin-bottom: 0.4em;
+  }
+
+  .role {
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--accent);
+    margin-bottom: 1.25rem;
+    max-width: 40ch;
+  }
+
+  .lede {
+    margin-bottom: 2rem;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-text,
+    .card {
+      animation: calm-fade-in 0.6s ease both;
+    }
+
+    .card {
+      animation-delay: 0.1s;
+    }
+  }
+
+  .card {
+    padding: 1.5rem 1.6rem;
+  }
+
+  .photo {
+    width: 8.5rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .photo :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 12px;
+    border: 1px solid var(--rule);
+  }
+
+  .glance-title {
+    font-size: 1.05rem;
+    margin-bottom: 0.5rem;
+  }
+
+  dl {
+    margin: 0;
+  }
+
+  .row {
+    display: grid;
+    grid-template-columns: 5.2rem 1fr;
+    gap: 0.9rem;
+    align-items: baseline;
+    padding-block: 0.75rem;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  dt {
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: var(--accent-2);
+  }
+
+  dd {
+    margin: 0;
+    font-size: 0.98rem;
+  }
+
+  .note {
+    margin: 1rem 0 0;
+    font-size: 0.95rem;
+    color: var(--ink-soft);
+  }
+</style>

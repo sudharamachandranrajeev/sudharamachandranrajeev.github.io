@@ -1,0 +1,96 @@
+name: Switch theme
+
+# Run by hand: Actions → Switch theme → Run workflow. It writes the chosen
+# theme and photo setting into src/data/site.json, commits that one file to
+# main and then publishes the site. To add a theme: add its folder under
+# src/themes/ and its name to the options list below.
+on:
+  workflow_dispatch:
+    inputs:
+      theme:
+        description: Which look should the website use?
+        type: choice
+        options:
+          - architect
+          - calm
+          - aurora
+        default: architect
+      photo:
+        description: Show your photo on the home page
+        type: boolean
+        default: true
+
+# Nothing by default; each job asks only for what it needs.
+permissions: {}
+
+# Two switches started close together run one after the other, never at once.
+concurrency:
+  group: switch-theme
+  cancel-in-progress: false
+
+jobs:
+  switch:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    outputs:
+      sha: ${{ steps.commit.outputs.sha }}
+    steps:
+      - name: Check out main
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          # Kept for this job only, so it can push the one-line change.
+          # This job runs no project code and installs nothing.
+          persist-credentials: true
+
+      - name: Write the theme into src/data/site.json
+        env:
+          THEME: ${{ inputs.theme }}
+          PHOTO: ${{ inputs.photo }}
+        run: |
+          set -eu
+          if ! printf '%s' "$THEME" | grep -Eq '^[a-z0-9-]+$' || [ ! -d "src/themes/$THEME" ]; then
+            echo "::error::Unknown theme. It must match a folder in src/themes/."
+            exit 1
+          fi
+          if [ "$PHOTO" != "true" ] && [ "$PHOTO" != "false" ]; then
+            echo "::error::Photo must be true or false."
+            exit 1
+          fi
+          jq --arg theme "$THEME" --argjson photo "$PHOTO" '.theme = $theme | .photo = $photo' \
+            src/data/site.json > site.json.new
+          mv site.json.new src/data/site.json
+          cat src/data/site.json
+
+      - name: Commit and push the change
+        id: commit
+        env:
+          THEME: ${{ inputs.theme }}
+          PHOTO: ${{ inputs.photo }}
+        run: |
+          set -eu
+          git config user.name "github-actions[bot]"
+          git config user.email "41898583+github-actions[bot]@users.noreply.github.com"
+          if git diff --quiet -- src/data/site.json; then
+            echo "The site already uses this theme and photo setting; publishing it again."
+          else
+            git add src/data/site.json
+            git commit -m "Switch theme to $THEME (photo: $PHOTO)"
+            # If main moved while this ran, put the change on top of it.
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+  # A push made with the workflow token does not start other workflows, so
+  # call the deploy workflow directly, for exactly the commit made above.
+  deploy:
+    needs: switch
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/deploy.yml
+    with:
+      ref: ${{ needs.switch.outputs.sha }}

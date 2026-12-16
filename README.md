@@ -1,7 +1,7 @@
 <div align="center">
   <img src="public/favicon.svg" width="120" alt="RS monogram logo">
   <h1>Rajeev Sudharamachandran: CV and projects</h1>
-  <h4>A fast, private CV website with a calm "aurora" look. Edit a text file, save, and the site updates itself.</h4>
+  <h4>A fast, private CV website with three looks you can switch in a few clicks. Edit a text file, save, and the site updates itself.</h4>
 
   <p>
     <img src="https://img.shields.io/badge/built%20with-Astro-orange" alt="Built with Astro">
@@ -14,6 +14,7 @@
     <a href="#-what-it-does">What it does</a> •
     <a href="#-get-started">Get started</a> •
     <a href="#%EF%B8%8F-updating">Updating</a> •
+    <a href="#-change-the-theme">Change the theme</a> •
     <a href="#-how-it-works">How it works</a> •
     <a href="#-faq">FAQ</a> •
     <a href="#-for-developers">For developers</a>
@@ -40,14 +41,14 @@ minutes later the live site shows the new role.
   your inbox. Your e-mail address is kept in Web3Forms, never on the site or in this repository.
 - 🔏 **Privacy policies for the apps** – one page per app at `/privacy/<app>/`, all from one
   template, each based on what the app really does.
-- 🌌 **Aurora design** – a deep dark page with soft, slowly drifting colour glows, glass-like
-  cards, and sections that glide in as you scroll. A light version appears when the visitor's
-  system is set to light. Anyone who turns on "reduce motion" gets a completely still page.
+- 🎨 **Three looks, a few clicks to switch** – Architect 3D, Calm and Aurora. Every visitor sees
+  the look you picked. Your photo can be shown or hidden. Anyone who turns on "reduce motion"
+  gets a completely still page, whatever the look.
 - ♿ **Easy to read and use** – readable contrast, keyboard friendly, and works on phones down to
   360 pixels wide.
 - 🙈 **Private for visitors** – no cookies, no analytics, no trackers and no outside fonts. The
-  only script is one small file of our own for the scroll effect, and the site works fully
-  without it. A strict security policy blocks anything else from loading.
+  only scripts are two small files of our own for the motion effects, and the site works fully
+  without them. A strict security policy blocks anything else from loading.
 - 🚀 **Publishes itself** – every change saved to the `main` branch is built and published by
   GitHub within a few minutes.
 
@@ -135,6 +136,7 @@ press the pencil ✏️ icon), then press **Commit changes**. The site rebuilds 
 | `career.json` | Summary, jobs, skills, systems, education, development |
 | `projects.json` | The project cards. `"featured": true` puts a card on the home page |
 | `privacy.json` | App privacy policies and their "Last updated" date |
+| `site.json` | Which look the site uses, and whether your photo shows. Easiest changed with **Switch theme** (below) |
 
 - **New job:** in `career.json`, copy the first block under `"experience"`, paste it above, and
   change the title, sector, dates and points. Keep `"sector"` to a sector, never a name.
@@ -143,6 +145,32 @@ press the pencil ✏️ icon), then press **Commit changes**. The site rebuilds 
   policy changes.
 - **Check before saving:** a missing comma or quote breaks the build. If the **Actions** tab
   shows a red cross, open it to see which line is wrong; the live site keeps the last good version.
+
+## 🎨 Change the theme
+
+The site has three looks. Every visitor sees the one you pick, and it stays until you pick again.
+
+| Theme | What it looks like |
+| --- | --- |
+| **architect** (Architect 3D) | Light grey and black, like an architect's model: floating glass panels, wireframe cubes, a big 3D headline and small red squares. The panels shift gently as the mouse moves. |
+| **calm** (Calm) | Clean white pages, one quiet blue, plenty of space and very easy reading. Close to the style of NHS websites. |
+| **aurora** (Aurora) | Dark page with soft drifting colour glows and glass cards. Turns light if the visitor's device is set to light mode. |
+
+To switch:
+
+1. On GitHub, open the repository **sudharamachandranrajeev.github.io**.
+2. Click the **Actions** tab at the top.
+3. In the list on the left, click **Switch theme**.
+4. On the right, click the grey **Run workflow** button. A small box opens.
+5. Under **Which look should the website use?**, pick `architect`, `calm` or `aurora`.
+6. Tick or untick **Show your photo on the home page**.
+7. Click the green **Run workflow** button in the box.
+
+A new line appears with a yellow dot (running). After about 1 to 2 minutes it turns into a green
+tick, and the new look is live. Refresh the site to see it (on a phone, pull down to refresh).
+
+If it shows a red cross instead, click it to read why. The live site keeps its old look until a
+run succeeds. The photo is your GitHub profile picture, stored in the site itself.
 
 ## 🧩 How it works
 
@@ -155,9 +183,13 @@ flowchart LR
   F[Visitor sends the contact form] --> G[Web3Forms relay] --> H[Your inbox]
 ```
 
-- Astro turns the data files and page templates into plain HTML and CSS. The only script,
-  `public/motion.js`, makes sections glide in as they scroll into view. Without it, everything is
-  simply shown.
+- Astro turns the data files and page templates into plain HTML and CSS. `src/data/site.json`
+  names the theme, and only that theme's files go into the build.
+- Two small scripts of our own add motion: `public/motion.js` makes sections glide in as they
+  scroll into view, and `public/depth.js` moves the Architect 3D layers with the mouse and the
+  scroll. Without them, everything is simply shown, still.
+- The **Switch theme** workflow edits `site.json`, saves that change to `main` as
+  `github-actions[bot]`, and then runs the normal publish step.
 - The contact form is a normal web form. It posts to Web3Forms, which e-mails you and then sends
   the visitor to the **Thank you** page. A hidden trap field catches most spam robots.
 - A Content-Security-Policy tag in every page allows only this site's own files and the form
@@ -200,19 +232,38 @@ GitHub needs a little time after the DNS change to issue the certificate. Wait a
 
 ## 🛠 For developers
 
-Static [Astro](https://astro.build) site. No client framework. Styles are plain CSS with dark
-(default) and light tokens in `src/styles/global.css`, and system fonts only. Motion uses
-transform and opacity only, page changes use CSS view transitions where the browser supports
-them, and `prefers-reduced-motion: reduce` switches all of it off.
+Static [Astro](https://astro.build) site. No client framework. Styles are plain CSS: shared
+structure in `src/styles/base.css`, colours, fonts and decoration in the active theme. System
+fonts only. Motion uses transform and opacity only, page changes use CSS view transitions where
+the browser supports them, and `prefers-reduced-motion: reduce` switches all of it off.
 
 | Folder | What is in it |
 | --- | --- |
 | `src/data/` | All content, as JSON |
 | `src/pages/` | Home, Experience, Projects, Contact, Thanks, 404, and `privacy/[app].astro` (one template for every app policy) |
 | `src/layouts/Base.astro` | Page shell: header, footer, meta tags and the Content-Security-Policy |
-| `src/components/ProjectCard.astro` | One project card |
-| `public/` | `CNAME` (custom domain), the favicon and `motion.js` (the scroll reveal, about 1 KB) |
-| `.github/workflows/deploy.yml` | Build and publish to GitHub Pages; actions pinned to full commit SHAs, least-privilege permissions |
+| `src/components/` | `ProjectCard.astro` (one project card) and `Portrait.astro` (the photo) |
+| `src/styles/base.css` | Shared structure for every theme |
+| `src/themes/<name>/` | One folder per theme: `theme.css`, `Head.astro`, `Backdrop.astro` and `Hero.astro` |
+| `public/` | `CNAME` (custom domain), the favicon, `motion.js` (scroll reveal), `depth.js` (Architect 3D parallax) and `img/` (the photo as AVIF and WebP, no metadata) |
+| `.github/workflows/deploy.yml` | Build and publish to GitHub Pages; other workflows can call it too. Actions pinned to full commit SHAs, least-privilege permissions |
+| `.github/workflows/switch-theme.yml` | **Switch theme**: edits `site.json`, commits, then calls `deploy.yml` |
+
+### How themes work
+
+`astro.config.mjs` is the one place that picks the theme. It reads `src/data/site.json` and
+points the `@theme/...` import alias at `src/themes/<theme>/`. `Base.astro` loads
+`@theme/theme.css` (after `base.css`), `@theme/Head.astro` and `@theme/Backdrop.astro`; the home
+page loads `@theme/Hero.astro`. All other pages and all content are shared.
+
+To add a theme:
+
+1. Copy a theme folder, for example `src/themes/calm/` to `src/themes/mytheme/`, and change it.
+   Keep the four file names.
+2. Add `mytheme` to the `options` list in `.github/workflows/switch-theme.yml`.
+
+To try a theme locally, change `src/data/site.json`, then restart `npm run dev` (the theme is
+read when the server starts).
 
 You need Node.js 22.23 or newer.
 

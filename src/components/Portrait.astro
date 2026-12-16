@@ -1,0 +1,29 @@
+---
+// The owner's photo, self-hosted in public/img (AVIF with a WebP fallback,
+// no metadata). Width and height are set so the page never jumps as it loads.
+import profile from '../data/profile.json';
+
+// Style it from the parent through a wrapper, e.g. `.frame :global(img)`:
+// Astro's scoped styles do not reach into this component.
+interface Props {
+  /** Size hint for the browser, e.g. "(max-width: 600px) 60vw, 320px". */
+  sizes?: string;
+}
+
+const { sizes = '320px' } = Astro.props;
+const srcset = (ext: string) => `/img/portrait-320.${ext} 320w, /img/portrait-460.${ext} 460w`;
+---
+
+<picture>
+  <source type="image/avif" srcset={srcset('avif')} sizes={sizes} />
+  <img
+    src="/img/portrait-460.webp"
+    srcset={srcset('webp')}
+    sizes={sizes}
+    width="460"
+    height="460"
+    alt={`Portrait of ${profile.name}`}
+    decoding="async"
+    fetchpriority="high"
+  />
+</picture>

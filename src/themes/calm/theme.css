@@ -1,0 +1,223 @@
+/* "Calm" theme: clean, light and quiet, in the spirit of public-sector health
+   websites. Generous spacing, one restrained blue accent with a dark teal for
+   secondary text, plain shapes and very readable type. Motion is limited to
+   gentle fades, and none at all under reduced motion. All text meets WCAG AA
+   (most of it AAA) on the page background. */
+
+:root {
+  color-scheme: light;
+
+  --paper: #f3f6f7;
+  --paper-2: #ffffff;
+  --surface: #ffffff;
+  --surface-solid: #ffffff;
+  --surface-2: #e8eef2;
+  --ink: #212b32;
+  --ink-soft: #4c6272;
+  --rule: #d8dde0;
+  --rule-strong: #aeb7bd;
+  --accent: #005eb8;
+  --accent-2: #003087;
+  --accent-3: #005eb8;
+  --accent-ink: #ffffff;
+  --accent-soft: #e6f0fa;
+  --warm: #00665e;
+  --warm-soft: #e3f2f0;
+  --focus: #003087;
+  --shadow: 0 1px 2px rgb(33 43 50 / 0.06);
+  --glow: 0 0 0 2px rgb(0 94 184 / 0.35);
+  --grad: linear-gradient(#005eb8, #005eb8);
+  --selection: rgb(0 94 184 / 0.18);
+  --chip-accent-rule: #b9d3ec;
+  --card-lift: none;
+  --card-hover-shadow: 0 0 0 1px #005eb8, 0 6px 16px -8px rgb(33 43 50 / 0.18);
+  --tile-hover: none;
+
+  --hue-0: #005eb8;
+  --hue-1: #00665e;
+  --hue-2: #330072;
+  --hue-3: #7c2855;
+  --hue-4: #003087;
+  --hue-5: #00703c;
+
+  --display: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --sans: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+
+  --measure: 66ch;
+  --wide: 70rem;
+  --radius: 8px;
+  --gap: clamp(1.25rem, 3vw, 2rem);
+  --ease: cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+.calm-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(180deg, #ffffff 0, var(--paper) 32rem);
+}
+
+/* ---------- Type ---------- */
+
+body {
+  font-size: clamp(1.0625rem, 1rem + 0.2vw, 1.125rem);
+  line-height: 1.7;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+
+h1 {
+  font-size: clamp(2.1rem, 1.6rem + 2.4vw, 3.25rem);
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  font-size: clamp(1.5rem, 1.3rem + 1vw, 2rem);
+}
+
+.grad-text {
+  background: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  color: inherit;
+}
+
+.section {
+  padding-block: clamp(3rem, 2.4rem + 3vw, 5rem);
+}
+
+.eyebrow {
+  font-family: var(--sans);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--ink-soft);
+}
+
+.eyebrow::before {
+  width: 0.9rem;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--accent);
+  box-shadow: none;
+}
+
+.accent-heading::after {
+  width: 3rem;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--accent);
+}
+
+a:hover {
+  color: var(--accent-2);
+}
+
+/* ---------- Header ---------- */
+
+:root .site-header.site-header {
+  background: #ffffff;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+:root .brand .seal {
+  border-radius: 8px;
+  background: var(--accent);
+  color: #ffffff;
+}
+
+:root .brand:hover .seal {
+  transform: none;
+}
+
+/* ---------- Buttons, chips, panels ---------- */
+
+.btn {
+  border-radius: 6px;
+  background: var(--accent);
+  color: #ffffff;
+  box-shadow: 0 2px 0 #003087;
+}
+
+.btn:hover {
+  transform: none;
+  background: #004b93;
+  box-shadow: 0 2px 0 #002060;
+}
+
+.btn--ghost {
+  background: #ffffff;
+  color: var(--ink);
+  border-color: var(--rule-strong);
+  box-shadow: none;
+}
+
+.btn--ghost:hover {
+  background: #ffffff;
+  border-color: var(--accent);
+  box-shadow: none;
+}
+
+.chip {
+  border-radius: 6px;
+  background: #ffffff;
+}
+
+.chip:hover {
+  transform: none;
+}
+
+.tag {
+  border-radius: 4px;
+}
+
+.panel {
+  background: #ffffff;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+/* ---------- Motion: gentle fades only ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  .motion .reveal,
+  .motion .stagger.reveal > li {
+    transform: none;
+  }
+
+  .motion .reveal .accent-heading::after,
+  .motion .accent-heading.reveal::after {
+    transform: none;
+  }
+
+  ::view-transition-old(root) {
+    animation: calm-fade-out 0.2s ease both;
+  }
+
+  ::view-transition-new(root) {
+    animation: calm-fade-in 0.3s ease both;
+  }
+}
+
+@keyframes calm-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes calm-fade-out {
+  to {
+    opacity: 0;
+  }
+}

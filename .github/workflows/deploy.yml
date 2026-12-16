@@ -4,6 +4,15 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # Also run from other workflows ("Switch theme" calls it after its commit,
+  # because a push made with the workflow token does not start this file).
+  workflow_call:
+    inputs:
+      ref:
+        description: Commit to build (empty means the commit that started the run)
+        type: string
+        required: false
+        default: ""
 
 # Least privilege: the build job can only read the repository.
 permissions:
@@ -25,6 +34,7 @@ jobs:
       - name: Check out the code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          ref: ${{ inputs.ref }}
           persist-credentials: false
       - name: Install, build and upload the site
         uses: withastro/action@a8b97df764791eb61fbf3338ef713b0e61ae05c5 # v6.1.4

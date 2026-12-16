@@ -1,6 +1,12 @@
 ---
-import '../styles/global.css';
+import '../styles/base.css';
+// The active theme (picked in astro.config.mjs from src/data/site.json).
+// Its stylesheet loads after base.css, so it can override anything there.
+import '@theme/theme.css';
+import ThemeHead from '@theme/Head.astro';
+import Backdrop from '@theme/Backdrop.astro';
 import profile from '../data/profile.json';
+import site from '../data/site.json';
 import { linkedinUrl } from '../lib/site';
 
 interface Props {
@@ -22,8 +28,8 @@ const nav = [
 ];
 
 // GitHub Pages cannot send HTTP headers, so the policy goes in a meta tag.
-// Scripts, styles, images and fonts only from this site (the one script is
-// /motion.js); the form may post only to this site or the Web3Forms relay,
+// Scripts, styles, images and fonts only from this site (our own small
+// scripts in public/); the form may post only to this site or the Web3Forms relay,
 // which redirects back here.
 const csp = [
   "default-src 'none'",
@@ -41,7 +47,7 @@ const year = new Date().getFullYear();
 ---
 
 <!doctype html>
-<html lang="en-GB">
+<html lang="en-GB" data-theme={site.theme}>
   <head>
     <meta charset="utf-8" />
     {import.meta.env.PROD && <meta http-equiv="Content-Security-Policy" content={csp} />}
@@ -51,9 +57,7 @@ const year = new Date().getFullYear();
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     {!index && <meta name="robots" content="noindex" />}
-    <meta name="color-scheme" content="dark light" />
-    <meta name="theme-color" content="#070b14" media="(prefers-color-scheme: dark)" />
-    <meta name="theme-color" content="#f4f6fb" media="(prefers-color-scheme: light)" />
+    <ThemeHead />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={fullTitle} />
@@ -64,7 +68,7 @@ const year = new Date().getFullYear();
     <script is:inline src="/motion.js"></script>
   </head>
   <body>
-    <div class="aurora" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+    <Backdrop />
     <a class="skip-link" href="#main">Skip to main content</a>
 
     <header class="site-header no-print">
