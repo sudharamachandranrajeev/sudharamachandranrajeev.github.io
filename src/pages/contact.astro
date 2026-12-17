@@ -13,32 +13,57 @@ const thanksUrl = new URL('/thanks/', Astro.site).href;
 >
   <section class="section" aria-labelledby="page-title">
     <div class="wrap contact-grid">
-      <div class="prose">
+      <div class="contact-intro">
         <p class="eyebrow">Contact</p>
         <h1 id="page-title"><span class="grad-text">Get in touch</span></h1>
         <p class="lede">
           For roles, projects, or a question about one of my apps (including privacy questions), send a message
-          here. I usually reply within a few days.
+          using the form. I usually reply within a few days.
         </p>
-        <ul class="ways">
+
+        <div class="channels">
           {
             linkedinUrl && (
-              <li>
-                You can also find me on{' '}
-                <a href={linkedinUrl} rel="me noopener">
-                  LinkedIn
-                </a>
-                .
-              </li>
+              <div class="channel panel">
+                <p class="channel-label">Roles &amp; networking</p>
+                <p class="channel-body">
+                  Connect or message me on{' '}
+                  <a href={linkedinUrl} rel="me noopener">
+                    LinkedIn
+                  </a>
+                  .
+                </p>
+              </div>
             )
           }
-          <li>
-            Found a bug in an app? The fastest route is an issue on the project's <a href={profile.githubUrl} rel="noopener">GitHub page</a>.
-          </li>
-        </ul>
+
+          <div class="channel panel">
+            <p class="channel-label">App bugs &amp; feedback</p>
+            <p class="channel-body">
+              Found an issue in one of my apps? Open a ticket on{' '}
+              <a href={profile.githubUrl} rel="noopener">
+                GitHub
+              </a>{' '}
+              for the fastest response.
+            </p>
+          </div>
+
+          <div class="channel panel">
+            <p class="channel-label">Privacy</p>
+            <p class="channel-body">
+              Messages are only used to reply to you and are never shared for marketing. Read the{' '}
+              <a href="/privacy/#contact-form">contact form privacy notice</a>.
+            </p>
+          </div>
+        </div>
       </div>
 
       <form class="form panel" action={profile.formEndpoint} method="POST" accept-charset="UTF-8">
+        <div class="form-head">
+          <h2>Send a message</h2>
+          <p class="muted">All fields are required unless marked optional.</p>
+        </div>
+
         <input type="hidden" name="access_key" value={profile.formAccessKey} />
         <input type="hidden" name="subject" value="New message from the portfolio website" />
         <input type="hidden" name="from_name" value="Portfolio website" />
@@ -58,23 +83,34 @@ const thanksUrl = new URL('/thanks/', Astro.site).href;
           )
         }
 
-        <div class="field">
-          <label for="name">Your name</label>
-          <input id="name" name="name" type="text" required maxlength="100" autocomplete="name" />
-        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="name">Your name</label>
+            <input
+              id="name"
+              name="name"
+              type="text"
+              required
+              maxlength="100"
+              autocomplete="name"
+              placeholder="Jane Doe"
+            />
+          </div>
 
-        <div class="field">
-          <label for="email">Your e-mail address</label>
-          <input
-            id="email"
-            name="email"
-            type="email"
-            required
-            maxlength="254"
-            autocomplete="email"
-            aria-describedby="email-hint"
-          />
-          <p class="hint" id="email-hint">Only used to reply to you.</p>
+          <div class="field">
+            <label for="email">Your e-mail address</label>
+            <input
+              id="email"
+              name="email"
+              type="email"
+              required
+              maxlength="254"
+              autocomplete="email"
+              placeholder="jane@example.com"
+              aria-describedby="email-hint"
+            />
+            <p class="hint" id="email-hint">Only used to reply to you.</p>
+          </div>
         </div>
 
         <div class="field">
@@ -93,10 +129,11 @@ const thanksUrl = new URL('/thanks/', Astro.site).href;
           <textarea
             id="message"
             name="message"
-            rows="7"
+            rows="6"
             required
             minlength="10"
             maxlength="4000"
+            placeholder="Tell me a little about the role, project or question..."
             aria-describedby="message-hint"></textarea>
           <p class="hint" id="message-hint">Up to 4,000 characters. Please do not include health or financial details.</p>
         </div>
@@ -108,7 +145,10 @@ const thanksUrl = new URL('/thanks/', Astro.site).href;
           </label>
         </div>
 
-        <button class="btn" type="submit" disabled={!formReady}>Send message</button>
+        <div class="form-actions">
+          <button class="btn" type="submit" disabled={!formReady}>Send message</button>
+          <span class="hint">Replies normally within 2–3 days.</span>
+        </div>
       </form>
     </div>
   </section>
@@ -117,7 +157,7 @@ const thanksUrl = new URL('/thanks/', Astro.site).href;
 <style>
   .contact-grid {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.18fr);
     gap: clamp(2rem, 5vw, 4rem);
     align-items: start;
   }
@@ -128,23 +168,71 @@ const thanksUrl = new URL('/thanks/', Astro.site).href;
     }
   }
 
-  .ways {
-    padding-left: 1.1rem;
+  .contact-intro .lede {
+    margin-bottom: 1.75rem;
+  }
+
+  .channels {
+    display: grid;
+    gap: 0.9rem;
+  }
+
+  .channel {
+    padding: 1rem 1.15rem;
+  }
+
+  .channel-label {
+    margin: 0 0 0.25rem;
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+
+  .channel-body {
+    margin: 0;
+    font-size: 0.95rem;
   }
 
   .form {
-    padding: clamp(1.25rem, 3vw, 2rem);
+    padding: clamp(1.4rem, 3vw, 2.2rem);
     display: grid;
-    gap: 1.15rem;
+    gap: 1.2rem;
+  }
+
+  .form-head h2 {
+    margin: 0 0 0.25rem;
+    font-size: 1.35rem;
+  }
+
+  .form-head p {
+    margin: 0;
+    font-size: 0.9rem;
+  }
+
+  .field-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  @media (max-width: 600px) {
+    .field-row {
+      grid-template-columns: 1fr;
+    }
   }
 
   .field {
     display: grid;
     gap: 0.35rem;
+    align-content: start;
   }
 
   label {
     font-weight: 600;
+    font-size: 0.95rem;
   }
 
   input[type='text'],
@@ -157,7 +245,8 @@ const thanksUrl = new URL('/thanks/', Astro.site).href;
     background: var(--paper);
     border: 1.5px solid var(--rule-strong);
     border-radius: 8px;
-    padding: 0.65rem 0.75rem;
+    padding: 0.65rem 0.8rem;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
   }
 
   textarea {
@@ -168,12 +257,14 @@ const thanksUrl = new URL('/thanks/', Astro.site).href;
   input:focus-visible,
   select:focus-visible,
   textarea:focus-visible {
+    outline: none;
     border-color: var(--accent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent);
   }
 
   .hint {
     margin: 0;
-    font-size: 0.88rem;
+    font-size: 0.86rem;
     color: var(--ink-soft);
   }
 
@@ -192,7 +283,7 @@ const thanksUrl = new URL('/thanks/', Astro.site).href;
 
   .consent label {
     font-weight: 400;
-    font-size: 0.93rem;
+    font-size: 0.92rem;
   }
 
   .trap {
@@ -201,19 +292,22 @@ const thanksUrl = new URL('/thanks/', Astro.site).href;
 
   .setup-note {
     margin: 0;
-    padding: 0.75rem 1rem;
+    padding: 0.85rem 1rem;
     border-radius: 8px;
     background: var(--warm-soft);
     border: 1px solid var(--warm);
     font-size: 0.93rem;
   }
 
+  .form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.25rem;
+  }
+
   button[disabled] {
     opacity: 0.55;
     cursor: not-allowed;
-  }
-
-  button {
-    justify-self: start;
   }
 </style>

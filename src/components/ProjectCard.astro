@@ -13,6 +13,7 @@ export interface Project {
   releasesUrl: string | null;
   extraLinks?: { label: string; url: string }[];
   featured: boolean;
+  homeFeatured?: boolean;
   private: boolean;
 }
 
@@ -57,6 +58,8 @@ const headingId = `project-${p.slug}`;
   {
     p.private ? (
       <p class="links muted">Private project: source not published.</p>
+    ) : !p.repoUrl && !p.releasesUrl && !p.extraLinks?.length ? (
+      <p class="links muted">Early development — public repository coming soon.</p>
     ) : (
       <ul class="links" aria-label={`${p.name} links`}>
         {p.repoUrl && (
