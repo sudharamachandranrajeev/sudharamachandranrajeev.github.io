@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ujwalam — TikTok Integration Privacy Policy</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <main>
+    <h1>Ujwalam — TikTok Integration Privacy Policy</h1>
+    <p class="meta">Last updated: December 19, 2026 &middot; Published on <strong>www.rajeevsudharamachandran.com</strong></p>
+
+    <p>
+      Ujwalam is a personal, local-first desktop streaming and video-clipping tool for Windows. It runs solely on the
+      computer of the person who installs and uses it (the "user"). It has no developer-operated backend server, no
+      external user accounts, no advertising, and no third-party analytics.
+    </p>
+
+    <h2>TikTok Data Accessed</h2>
+    <p>
+      When the user connects their own TikTok account through TikTok Login Kit (OAuth 2.0 with PKCE), Ujwalam requests
+      only the permissions listed below:
+    </p>
+    <table>
+      <thead>
+        <tr>
+          <th>Scope</th>
+          <th>Purpose</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>user.info.basic</code></td>
+          <td>Confirms the connected TikTok account identity during sign-in so the user knows which account is linked.</td>
+        </tr>
+        <tr>
+          <td><code>video.upload</code></td>
+          <td>Uploads short video clips chosen by the user directly from their computer to their own TikTok inbox as drafts. The user reviews and publishes each draft inside the TikTok app.</td>
+        </tr>
+        <tr>
+          <td><code>video.publish</code> <em>(optional, disabled by default)</em></td>
+          <td>Only requested if the user explicitly enables Direct Post after TikTok app audit approval. Allows publishing clips with the user's chosen privacy level, interaction toggles, and explicit consent.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>
+      Ujwalam does <strong>not</strong> access TikTok direct messages, comments, contacts, payment information, or data
+      from other creators' accounts.
+    </p>
+
+    <h2>How Data Is Stored and Handled</h2>
+    <ul>
+      <li><strong>Credentials and tokens:</strong> The user's TikTok Client Key, Client Secret, and OAuth refresh token are stored only in <strong>Windows Credential Manager</strong> on the user's own computer. Access tokens remain in memory only while the app runs.</li>
+      <li><strong>Upload records:</strong> Local scheduling times and upload status identifiers (such as <code>publish_id</code>) stay in Ujwalam's local data folder on the same computer.</li>
+      <li><strong>Direct communication only:</strong> Network requests for TikTok sign-in and video upload go directly from the user's computer to TikTok's official endpoints (<code>www.tiktok.com</code> and <code>open.tiktokapis.com</code>).</li>
+    </ul>
+
+    <h2>Data Sharing and Retention</h2>
+    <p>
+      Ujwalam does not sell, rent, share, or disclose TikTok user data to the developer or any third party. TikTok user
+      data is never used for advertising, profiling, or training AI models. Data remains strictly on the user's local
+      device until the user signs out or deletes it.
+    </p>
+
+    <h2>Revoking Access and Deleting Data</h2>
+    <ul>
+      <li>Sign out in Ujwalam to delete the stored TikTok refresh token from Windows Credential Manager.</li>
+      <li>Remove Ujwalam's access at any time in the TikTok app under <strong>Profile &rarr; Menu &rarr; Settings and privacy &rarr; Security and permissions &rarr; Manage app permissions</strong>.</li>
+      <li>Delete Ujwalam's local data folder on your computer to erase all local upload logs and schedules.</li>
+    </ul>
+
+    <h2>Third-Party Policies</h2>
+    <p>
+      Use of TikTok through Ujwalam is also governed by the
+      <a href="https://www.tiktok.com/legal/privacy-policy" rel="noopener noreferrer">TikTok Privacy Policy</a> and
+      <a href="https://www.tiktok.com/legal/terms-of-service" rel="noopener noreferrer">TikTok Terms of Service</a>.
+    </p>
+
+    <h2>Changes to This Policy</h2>
+    <p>
+      Any updates to this policy will be posted on this page with a revised "Last updated" date.
+    </p>
+
+    <h2>Contact</h2>
+    <p>
+      For questions about this privacy policy or the TikTok integration, reach out via
+      <a href="https://www.rajeevsudharamachandran.com">www.rajeevsudharamachandran.com</a>.
+    </p>
+  </main>
+  <footer>
+    See also: <a href="../terms/">Ujwalam TikTok Integration Terms of Service</a>
+  </footer>
+</body>
+</html>
