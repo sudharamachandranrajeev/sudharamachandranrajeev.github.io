@@ -1,7 +1,7 @@
 <div align="center">
   <img src="public/favicon.svg" width="120" alt="RS monogram logo">
   <h1>Rajeev Sudharamachandran: CV and projects</h1>
-  <h4>A fast, private CV website with three looks you can switch in a few clicks. Edit a text file, save, and the site updates itself.</h4>
+  <h4>A fast, private CV website with four looks you can switch in a few clicks. Edit a text file, save, and the site updates itself.</h4>
 
   <p>
     <img src="https://img.shields.io/badge/built%20with-Astro-orange" alt="Built with Astro">
@@ -37,11 +37,11 @@ minutes later the live site shows the new role.
   **Experience** page. It also prints cleanly.
 - 🧩 **Project cards** – every app with a plain-English promise, what it runs on, what it is built
   with, and links to its source and downloads.
-- ✉️ **A contact form without showing your address** – messages go through the Web3Forms relay to
-  your inbox. Your e-mail address is kept in Web3Forms, never on the site or in this repository.
+- ✉️ **A contact form without showing your address** – messages go through the Formspree relay to
+  your inbox. Your e-mail address is kept in Formspree, never on the site or in this repository.
 - 🔏 **Privacy policies for the apps** – one page per app at `/privacy/<app>/`, all from one
   template, each based on what the app really does.
-- 🎨 **Three looks, a few clicks to switch** – Architect 3D, Calm and Aurora. Every visitor sees
+- 🎨 **Four looks, a few clicks to switch** – Signature (default), Architect 3D, Calm and Aurora. Every visitor sees
   the look you picked. Your photo can be shown or hidden. Anyone who turns on "reduce motion"
   gets a completely still page, whatever the look.
 - ♿ **Easy to read and use** – readable contrast, keyboard friendly, and works on phones down to
@@ -113,11 +113,12 @@ Still in your domain registrar's DNS settings:
 
 ### Step 5 – Turn on the contact form
 
-1. Go to [web3forms.com](https://web3forms.com), enter the e-mail address where messages should
-   arrive, and press **Create Access Key**. The key arrives by e-mail.
-2. Open `src/data/profile.json` and replace `REPLACE_WITH_WEB3FORMS_ACCESS_KEY` with the key.
-   The key is a public site key, so it is safe in the page; your e-mail address stays in Web3Forms.
-3. Until the key is in place, the form shows "being set up" and its button is greyed out.
+1. Go to [formspree.io](https://formspree.io), sign up for a free account, and click **+ New Form**.
+2. Copy the form endpoint URL (it looks like `https://formspree.io/f/abcdefgh`).
+3. Open `src/data/profile.json` and replace `https://formspree.io/f/REPLACE_WITH_FORMSPREE_ID` with
+   your endpoint URL. The form ID is a public endpoint, so it is safe in the page; your e-mail
+   address stays in Formspree.
+4. Until the real endpoint is in place, the form shows "being set up" and its button is greyed out.
 
 ### Step 6 – Check your LinkedIn link
 
@@ -148,10 +149,11 @@ press the pencil ✏️ icon), then press **Commit changes**. The site rebuilds 
 
 ## 🎨 Change the theme
 
-The site has three looks. Every visitor sees the one you pick, and it stays until you pick again.
+The site has four looks. Every visitor sees the one you pick, and it stays until you pick again.
 
 | Theme | What it looks like |
 | --- | --- |
+| **signature** (Signature, default) | Pure monochrome black, white and neutral greys with editorial serif headings, an animated calligraphic signature, flowing ink-ribbon hairlines and fluid animations. |
 | **architect** (Architect 3D) | Light grey and black, like an architect's model: floating glass panels, wireframe cubes, a big 3D headline and small red squares. The panels shift gently as the mouse moves. |
 | **calm** (Calm) | Clean white pages, one quiet blue, plenty of space and very easy reading. Close to the style of NHS websites. |
 | **aurora** (Aurora) | Dark page with soft drifting colour glows and glass cards. Turns light if the visitor's device is set to light mode. |
@@ -162,7 +164,7 @@ To switch:
 2. Click the **Actions** tab at the top.
 3. In the list on the left, click **Switch theme**.
 4. On the right, click the grey **Run workflow** button. A small box opens.
-5. Under **Which look should the website use?**, pick `architect`, `calm` or `aurora`.
+5. Under **Which look should the website use?**, pick `signature`, `architect`, `calm` or `aurora`.
 6. Tick or untick **Show your photo on the home page**.
 7. Click the green **Run workflow** button in the box.
 
@@ -180,18 +182,18 @@ flowchart LR
   B --> C[GitHub Actions builds the site with Astro]
   C --> D[GitHub Pages publishes it]
   D --> E[www.rajeevsudharamachandran.com]
-  F[Visitor sends the contact form] --> G[Web3Forms relay] --> H[Your inbox]
+  F[Visitor sends the contact form] --> G[Formspree relay] --> H[Your inbox]
 ```
 
 - Astro turns the data files and page templates into plain HTML and CSS. `src/data/site.json`
   names the theme, and only that theme's files go into the build.
 - Two small scripts of our own add motion: `public/motion.js` makes sections glide in as they
-  scroll into view, and `public/depth.js` moves the Architect 3D layers with the mouse and the
-  scroll. Without them, everything is simply shown, still.
+  scroll into view, and `public/depth.js` moves the Signature and Architect 3D layers with the
+  mouse and the scroll. Without them, everything is simply shown, still.
 - The **Switch theme** workflow edits `site.json`, saves that change to `main` as
   `github-actions[bot]`, and then runs the normal publish step.
-- The contact form is a normal web form. It posts to Web3Forms, which e-mails you and then sends
-  the visitor to the **Thank you** page. A hidden trap field catches most spam robots.
+- The contact form is a normal web form. It posts to Formspree, which e-mails you. On its free
+  plan the visitor then sees Formspree's own thank-you page; the site's **Thank you** page needs a paid plan. A hidden trap field catches most spam robots.
 - A Content-Security-Policy tag in every page allows only this site's own files and the form
   relay.
 
@@ -200,13 +202,13 @@ flowchart LR
 <details>
 <summary><b>Does the site cost anything?</b></summary>
 
-No. GitHub Pages and the Web3Forms free plan are free. You only pay your domain registrar for the domain.
+No. GitHub Pages and the Formspree free plan are free. You only pay your domain registrar for the domain.
 </details>
 
 <details>
 <summary><b>Where do contact messages go, and is my e-mail address public?</b></summary>
 
-To the address you gave Web3Forms. It is not in the page or in this repository, so visitors and
+To the address you gave Formspree. It is not in the page or in this repository, so visitors and
 spam robots cannot see it.
 </details>
 
@@ -234,7 +236,8 @@ GitHub needs a little time after the DNS change to issue the certificate. Wait a
 
 Static [Astro](https://astro.build) site. No client framework. Styles are plain CSS: shared
 structure in `src/styles/base.css`, colours, fonts and decoration in the active theme. System
-fonts only. Motion uses transform and opacity only, page changes use CSS view transitions where
+fonts only. Motion uses transform and opacity only (plus the drawn strokes of the
+Signature theme), page changes use CSS view transitions where
 the browser supports them, and `prefers-reduced-motion: reduce` switches all of it off.
 
 | Folder | What is in it |
@@ -245,7 +248,7 @@ the browser supports them, and `prefers-reduced-motion: reduce` switches all of 
 | `src/components/` | `ProjectCard.astro` (one project card) and `Portrait.astro` (the photo) |
 | `src/styles/base.css` | Shared structure for every theme |
 | `src/themes/<name>/` | One folder per theme: `theme.css`, `Head.astro`, `Backdrop.astro` and `Hero.astro` |
-| `public/` | `CNAME` (custom domain), the favicon, `motion.js` (scroll reveal), `depth.js` (Architect 3D parallax) and `img/` (the photo as AVIF and WebP, no metadata) |
+| `public/` | `CNAME` (custom domain), the favicon, `motion.js` (scroll reveal), `depth.js` (Signature and Architect 3D parallax) and `img/` (the photo as AVIF and WebP, no metadata) |
 | `.github/workflows/deploy.yml` | Build and publish to GitHub Pages; other workflows can call it too. Actions pinned to full commit SHAs, least-privilege permissions |
 | `.github/workflows/switch-theme.yml` | **Switch theme**: edits `site.json`, commits, then calls `deploy.yml` |
 

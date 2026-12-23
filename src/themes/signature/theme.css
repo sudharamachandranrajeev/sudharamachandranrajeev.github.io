@@ -1,0 +1,373 @@
+/* "Signature" theme: purely professional monochrome (black, white, and neutral
+   greys only), modern editorial aesthetic, fluid silk animations, and
+   calligraphic / signature accents. Zero external fonts or network calls.
+   Motion uses transform, opacity and SVG stroke-dashoffset only, and stops
+   completely under prefers-reduced-motion: reduce. All text pairs pass WCAG AA. */
+
+:root {
+  color-scheme: light;
+
+  /* Strictly black, white, and neutral greys in between */
+  --paper: #fafafa;
+  --paper-2: #ffffff;
+  --surface: #ffffff;
+  --surface-solid: #ffffff;
+  --surface-2: #f1f1f1;
+  --ink: #0a0a0a;
+  --ink-soft: #4a4a4a;
+  --rule: rgb(10 10 10 / 0.11);
+  --rule-strong: rgb(10 10 10 / 0.28);
+  --accent: #0a0a0a;
+  --accent-2: #2b2b2b;
+  --accent-3: #525252;
+  --accent-ink: #ffffff;
+  --accent-soft: #f2f2f2;
+  --warm: #262626;
+  --warm-soft: #f3f3f3;
+  --focus: #0a0a0a;
+
+  --shadow:
+    0 1px 2px rgb(0 0 0 / 0.04),
+    0 12px 32px -22px rgb(0 0 0 / 0.18);
+  --glow:
+    0 10px 28px -12px rgb(0 0 0 / 0.35);
+  --grad: linear-gradient(135deg, #0a0a0a 0%, #3a3a3a 100%);
+  --selection: rgb(10 10 10 / 0.14);
+  --chip-accent-rule: rgb(10 10 10 / 0.2);
+
+  --card-lift: translate3d(0, -5px, 0);
+  --card-hover-shadow:
+    0 1px 0 rgb(255 255 255 / 0.9) inset,
+    0 20px 44px -22px rgb(0 0 0 / 0.26);
+  --tile-hover: scale(1.06);
+
+  /* Project monogram tiles: pure ink & graphite tonal spectrum */
+  --hue-0: #0a0a0a;
+  --hue-1: #262626;
+  --hue-2: #3d3d3d;
+  --hue-3: #1c1c1c;
+  --hue-4: #4d4d4d;
+  --hue-5: #121212;
+
+  /* Editorial serif + crisp neo-grotesque sans + clean mono (all system) */
+  --serif: "Didot", "Bodoni MT", "Cormorant Garamond", "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+  --display: "Didot", "Bodoni MT", "Cormorant Garamond", "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+  --sans: "Segoe UI Variable Text", "SF Pro Text", "Helvetica Neue", system-ui, -apple-system, "Segoe UI", Roboto,
+    Arial, sans-serif;
+  --mono: ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+
+  --measure: 66ch;
+  --wide: 74rem;
+  --radius: 2px;
+  --gap: clamp(1.1rem, 2.5vw, 1.65rem);
+  /* Fluid exponential silk deceleration */
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ---------- Editorial typography ---------- */
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--display);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+h1 {
+  font-size: clamp(2.4rem, 1.5rem + 3.6vw, 4.4rem);
+  font-weight: 400;
+  letter-spacing: -0.025em;
+}
+
+h2 {
+  font-size: clamp(1.75rem, 1.35rem + 1.4vw, 2.6rem);
+  font-weight: 400;
+}
+
+h3 {
+  font-family: var(--sans);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+.grad-text {
+  background: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  color: var(--ink);
+  font-style: italic;
+}
+
+a {
+  color: var(--ink);
+  text-decoration-color: rgb(10 10 10 / 0.35);
+  text-underline-offset: 0.24em;
+  transition: color 0.3s var(--ease), text-decoration-color 0.3s var(--ease);
+}
+
+a:hover {
+  color: #000000;
+  text-decoration-color: #000000;
+}
+
+li::marker {
+  color: #525252;
+}
+
+/* Section eyebrow: crisp hairline dash instead of a glowing dot */
+.eyebrow {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  color: var(--ink-soft);
+}
+
+.eyebrow::before {
+  width: 1.4rem;
+  height: 1px;
+  border-radius: 0;
+  background: var(--ink);
+  box-shadow: none;
+}
+
+/* Heading underline: tapered ink hairline */
+.accent-heading {
+  padding-bottom: 0.65rem;
+}
+
+.accent-heading::after {
+  width: 3.25rem;
+  height: 1.5px;
+  border-radius: 0;
+  background: linear-gradient(90deg, #0a0a0a 0%, rgb(10 10 10 / 0.15) 100%);
+}
+
+/* ---------- Header & calligraphic monogram seal ---------- */
+
+:root .site-header {
+  background: rgb(250 250 250 / 0.84);
+  border-bottom: 1px solid var(--rule);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+:root .brand .seal {
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 50%;
+  background: #0a0a0a;
+  color: #ffffff;
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.02rem;
+  letter-spacing: 0.04em;
+  box-shadow: 0 0 0 1px #0a0a0a, 0 0 0 3px #fafafa, 0 0 0 4px rgb(10 10 10 / 0.22);
+  transition: transform 0.5s var(--ease), box-shadow 0.5s var(--ease);
+}
+
+:root .brand:hover .seal {
+  transform: scale(1.06);
+  box-shadow: 0 0 0 1px #0a0a0a, 0 0 0 4px #fafafa, 0 0 0 5px #0a0a0a;
+}
+
+:root .brand-name {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 1.15rem;
+  letter-spacing: 0.01em;
+}
+
+:root .nav-list a {
+  border-radius: 0;
+  font-size: 0.88rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.45rem 0.85rem;
+  color: var(--ink-soft);
+  transition: color 0.3s var(--ease), background-color 0.3s var(--ease);
+}
+
+:root .nav-list a:hover,
+:root .nav-list a[aria-current='page'] {
+  color: var(--ink);
+  background: transparent;
+}
+
+:root .nav-list a::after {
+  height: 1px;
+  border-radius: 0;
+  background: #0a0a0a;
+  bottom: 0.2rem;
+  transition: transform 0.45s var(--ease);
+}
+
+/* ---------- Buttons, chips & tags ---------- */
+
+.btn {
+  border-radius: 2px;
+  background: #0a0a0a;
+  color: #ffffff;
+  border: 1px solid #0a0a0a;
+  font-family: var(--sans);
+  font-size: 0.84rem;
+  font-weight: 550;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.85rem 1.45rem;
+  transition:
+    transform 0.4s var(--ease),
+    background-color 0.35s var(--ease),
+    color 0.35s var(--ease),
+    box-shadow 0.4s var(--ease),
+    border-color 0.35s var(--ease);
+}
+
+.btn:hover {
+  background: #242424;
+  border-color: #242424;
+  transform: translate3d(0, -2px, 0);
+  box-shadow: var(--glow);
+}
+
+.btn--ghost {
+  background: transparent;
+  color: #0a0a0a;
+  border: 1px solid rgb(10 10 10 / 0.38);
+}
+
+.btn--ghost:hover {
+  background: #0a0a0a;
+  color: #ffffff;
+  border-color: #0a0a0a;
+  box-shadow: var(--glow);
+}
+
+.chip {
+  border-radius: 2px;
+  background: #ffffff;
+  border: 1px solid var(--rule);
+  color: var(--ink);
+  font-size: 0.86rem;
+  transition:
+    border-color 0.35s var(--ease),
+    background-color 0.35s var(--ease),
+    transform 0.35s var(--ease);
+}
+
+.chip:hover {
+  border-color: #0a0a0a;
+  background: #f5f5f5;
+  transform: translate3d(0, -2px, 0);
+}
+
+.chip--accent {
+  background: #f2f2f2;
+  border-color: rgb(10 10 10 / 0.2);
+}
+
+.tag {
+  border-radius: 2px;
+  border-color: rgb(10 10 10 / 0.22);
+  color: var(--ink-soft);
+}
+
+/* ---------- Panels & cards ---------- */
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+:root .panel.panel {
+  transition:
+    opacity 0.85s var(--ease),
+    transform 0.55s var(--ease),
+    border-color 0.4s var(--ease),
+    box-shadow 0.55s var(--ease);
+}
+
+:root .panel.panel:not(form):hover,
+:root .panel.panel:not(form):focus-within {
+  border-color: rgb(10 10 10 / 0.38);
+  transform: var(--card-lift);
+  box-shadow: var(--card-hover-shadow);
+}
+
+/* Project card monogram tiles: crisp editorial stamp */
+:root .card .tile {
+  border-radius: 2px;
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.45rem;
+  background: #f5f5f5;
+  border-color: rgb(10 10 10 / 0.18);
+  color: #0a0a0a;
+}
+
+:root .card:hover .tile {
+  background: #0a0a0a;
+  color: #ffffff;
+  border-color: #0a0a0a;
+}
+
+/* Role cards: hairline ink bar */
+:root .role-card::before {
+  width: 2px;
+  background: #0a0a0a;
+}
+
+/* Footer */
+:root .site-footer {
+  background: #f5f5f5;
+  border-top: 1px solid var(--rule);
+}
+
+:root .footer-name {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 1.15rem;
+}
+
+/* ---------- Fluid scroll reveals ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  .motion .reveal {
+    opacity: 0;
+    transform: translate3d(0, 26px, 0);
+    transition:
+      opacity 0.9s var(--ease),
+      transform 1s var(--ease);
+  }
+
+  .motion .reveal.is-in {
+    opacity: 1;
+    transform: none;
+  }
+
+  .motion .reveal .accent-heading::after,
+  .motion .accent-heading.reveal::after {
+    transform: scaleX(0);
+    transition: transform 1.1s var(--ease) 0.15s;
+  }
+
+  .motion .reveal.is-in .accent-heading::after,
+  .motion .accent-heading.reveal.is-in::after {
+    transform: scaleX(1);
+  }
+}
+
+@media print {
+  .panel {
+    box-shadow: none;
+    border-color: #cccccc;
+  }
+}

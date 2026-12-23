@@ -1,0 +1,102 @@
+---
+// Subtle monochrome calligraphic ink-ribbon backdrop. Pure vector hairlines in
+// black/grey opacity over fine gallery paper, gliding slowly when motion is
+// allowed. Zero inline styles (CSP-safe) and completely static under reduced motion.
+---
+
+<div class="sig-bg backdrop" aria-hidden="true">
+  <svg
+    class="sig-ribbons"
+    viewBox="0 0 1440 900"
+    fill="none"
+    preserveAspectRatio="xMidYMid slice"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <path
+      class="ribbon ribbon-1"
+      d="M-120 720 C 180 610, 340 240, 720 360 C 1020 455, 1180 180, 1560 110"
+    />
+    <path
+      class="ribbon ribbon-2"
+      d="M-80 260 C 260 420, 520 760, 920 560 C 1180 430, 1310 620, 1560 540"
+    />
+    <path
+      class="ribbon ribbon-3"
+      d="M 160 -60 C 320 260, 860 140, 1080 480 C 1220 695, 1340 780, 1520 880"
+    />
+  </svg>
+</div>
+
+<style>
+  .sig-bg {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    overflow: hidden;
+    background:
+      radial-gradient(85% 55% at 50% 0%, #ffffff 0%, transparent 72%),
+      radial-gradient(60% 45% at 100% 100%, rgb(10 10 10 / 0.03) 0%, transparent 70%),
+      var(--paper);
+  }
+
+  .sig-ribbons {
+    position: absolute;
+    inset: -6%;
+    width: 112%;
+    height: 112%;
+  }
+
+  .ribbon {
+    stroke: #0a0a0a;
+    stroke-linecap: round;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .ribbon-1 {
+    stroke-width: 1.1;
+    opacity: 0.055;
+  }
+
+  .ribbon-2 {
+    stroke-width: 0.9;
+    opacity: 0.04;
+  }
+
+  .ribbon-3 {
+    stroke-width: 0.75;
+    opacity: 0.032;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .ribbon-1 {
+      animation: sig-drift-a 28s ease-in-out infinite alternate;
+    }
+
+    .ribbon-2 {
+      animation: sig-drift-b 34s ease-in-out infinite alternate;
+    }
+
+    .ribbon-3 {
+      animation: sig-drift-a 42s ease-in-out infinite alternate-reverse;
+    }
+  }
+
+  @keyframes sig-drift-a {
+    from {
+      transform: translate3d(-1.5%, -1%, 0) rotate(-0.6deg);
+    }
+    to {
+      transform: translate3d(1.5%, 1.2%, 0) rotate(0.6deg);
+    }
+  }
+
+  @keyframes sig-drift-b {
+    from {
+      transform: translate3d(1.2%, -1.4%, 0) rotate(0.5deg);
+    }
+    to {
+      transform: translate3d(-1.4%, 1%, 0) rotate(-0.5deg);
+    }
+  }
+</style>

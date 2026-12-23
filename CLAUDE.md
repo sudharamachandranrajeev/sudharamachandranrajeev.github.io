@@ -24,5 +24,5 @@ README follows the global 'README for every repo' rule: install-first, plain lan
 - The private clinic project is described only: no link, code, screenshots or organisation names.
 - Keep the Content-Security-Policy in `src/layouts/Base.astro` strict (`script-src 'self'`,
   `style-src 'self'`). No analytics, trackers, web fonts from other sites or third-party scripts.
-  The only outside address allowed is the contact form target `https://api.web3forms.com`.
+  The only outside address allowed is the contact form target `https://formspree.io`.
 - Build: `npm ci` then `npm run build` (set `ASTRO_TELEMETRY_DISABLED=1`).

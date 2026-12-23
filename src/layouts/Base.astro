@@ -29,7 +29,7 @@ const nav = [
 
 // GitHub Pages cannot send HTTP headers, so the policy goes in a meta tag.
 // Scripts, styles, images and fonts only from this site (our own small
-// scripts in public/); the form may post only to this site or the Web3Forms relay,
+// scripts in public/); the form may post only to this site or the Formspree relay,
 // which redirects back here.
 const csp = [
   "default-src 'none'",
@@ -38,7 +38,7 @@ const csp = [
   "img-src 'self'",
   "font-src 'self'",
   "connect-src 'none'",
-  "form-action 'self' https://api.web3forms.com",
+  "form-action 'self' https://formspree.io",
   "base-uri 'none'",
   "object-src 'none'",
   'upgrade-insecure-requests',

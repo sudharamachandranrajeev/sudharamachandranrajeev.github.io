@@ -8,8 +8,7 @@
   "siteUrl": "https://www.rajeevsudharamachandran.com",
   "linkedinUrl": "https://www.linkedin.com/in/rajeevsudharamachandran/",
   "githubUrl": "https://github.com/sudharamachandranrajeev",
-  "formAccessKey": "REPLACE_WITH_WEB3FORMS_ACCESS_KEY",
-  "formEndpoint": "https://api.web3forms.com/submit",
+  "formEndpoint": "https://formspree.io/f/REPLACE_WITH_FORMSPREE_ID",
   "highlights": [
     { "figure": "11+", "label": "years across healthcare, enterprise systems and engineering" },
     { "figure": "Clinics", "label": "run across hospital sites, with waiting lists and capacity forecasts" },

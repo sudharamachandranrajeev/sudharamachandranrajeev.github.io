@@ -64,15 +64,13 @@ const thanksUrl = new URL('/thanks/', Astro.site).href;
           <p class="muted">All fields are required unless marked optional.</p>
         </div>
 
-        <input type="hidden" name="access_key" value={profile.formAccessKey} />
-        <input type="hidden" name="subject" value="New message from the portfolio website" />
-        <input type="hidden" name="from_name" value="Portfolio website" />
-        <input type="hidden" name="redirect" value={thanksUrl} />
+        <input type="hidden" name="_subject" value="New message from the portfolio website" />
+        <input type="hidden" name="_next" value={thanksUrl} />
 
-        <!-- Spam trap: hidden from people, filled in by bots. The form service drops messages that tick it. -->
+        <!-- Spam trap: hidden from people, filled in by bots. Formspree silently drops messages that fill it. -->
         <div class="trap" aria-hidden="true">
-          <label for="botcheck">Leave this box empty</label>
-          <input type="checkbox" id="botcheck" name="botcheck" tabindex="-1" autocomplete="off" />
+          <label for="gotcha">Leave this field empty</label>
+          <input type="text" id="gotcha" name="_gotcha" tabindex="-1" autocomplete="off" />
         </div>
 
         {
@@ -141,7 +139,7 @@ const thanksUrl = new URL('/thanks/', Astro.site).href;
         <div class="field consent">
           <input id="consent" name="consent" type="checkbox" value="yes" required />
           <label for="consent">
-            I agree that my name, e-mail address and message are sent through the Web3Forms form service to {profile.name}, only so he can reply. See the <a href="/privacy/#contact-form">website privacy notice</a>.
+            I agree that my name, e-mail address and message are sent through the Formspree form service to {profile.name}, only so he can reply. See the <a href="/privacy/#contact-form">website privacy notice</a>.
           </label>
         </div>
 

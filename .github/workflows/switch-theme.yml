@@ -11,14 +11,15 @@ on:
         description: Which look should the website use?
         type: choice
         options:
+          - signature
           - architect
           - calm
           - aurora
-        default: architect
+        default: signature
       photo:
         description: Show your photo on the home page
         type: boolean
-        default: true
+        default: false
 
 # Nothing by default; each job asks only for what it needs.
 permissions: {}
