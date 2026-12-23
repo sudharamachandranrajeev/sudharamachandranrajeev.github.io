@@ -11,7 +11,7 @@ import privacy from '../../data/privacy.json';
     <div class="wrap prose">
       <p class="eyebrow">Privacy</p>
       <h1 id="page-title"><span class="grad-text">Privacy</span></h1>
-      <p class="updated">Last updated: {privacy.lastUpdated}</p>
+      <p class="updated">Last updated: {privacy.websiteUpdated}</p>
 
       <h2 id="website">This website</h2>
       <ul>
@@ -39,17 +39,25 @@ import privacy from '../../data/privacy.json';
         </li>
         <li>
           <strong>Who handles it for me:</strong> two services act as processors. Formspree, a form service based in
-          the United States, receives the form and passes it on by e-mail. My e-mail provider then stores that e-mail
-          so I can read and answer it. Your details are not shared with anyone except these services, and are never
+          the United States, receives the form, stores a copy and passes it on by e-mail. My e-mail provider then stores
+          that e-mail so I can read and answer it. Your message is not shared with anyone except these services, and is never
           used for marketing.
         </li>
         <li>
-          <strong>Transfer outside the UK:</strong> because Formspree is in the United States, your message is sent
-          there. It is protected in transit by HTTPS.
+          <strong>Spam check:</strong> after you press Send, Formspree may show a Google reCAPTCHA check on its own
+          page. Google then receives technical details such as your IP address and browser type, under its{' '}
+          <a href="https://policies.google.com/privacy">privacy policy</a>. This website itself loads nothing from
+          Google.
         </li>
         <li>
-          <strong>How long it is kept:</strong> messages are deleted within 12 months of the last reply, or sooner if
-          you ask.
+          <strong>Transfer outside the UK:</strong> because Formspree is in the United States, your message is sent
+          there. Google may also handle the spam check details outside the UK. Everything is protected in transit by
+          HTTPS.
+        </li>
+        <li>
+          <strong>How long it is kept:</strong> I delete messages from my e-mail within 12 months of the last reply, or
+          sooner if you ask. Formspree keeps its own copy until it is deleted there. If you ask me to delete your
+          message, I will have that copy deleted too.
         </li>
         <li>
           <strong>Your rights:</strong> you can ask to see, correct or delete what I hold about you by sending a

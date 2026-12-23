@@ -111,14 +111,15 @@ Still in your domain registrar's DNS settings:
 2. When the DNS check turns green, tick **Enforce HTTPS**. The padlock certificate is free and
    renews by itself.
 
-### Step 5 – Turn on the contact form
+### Step 5 – Connect the contact form
+
+The form is connected to a Formspree form already. To use a different one:
 
 1. Go to [formspree.io](https://formspree.io), sign up for a free account, and click **+ New Form**.
 2. Copy the form endpoint URL (it looks like `https://formspree.io/f/abcdefgh`).
-3. Open `src/data/profile.json` and replace `https://formspree.io/f/REPLACE_WITH_FORMSPREE_ID` with
-   your endpoint URL. The form ID is a public endpoint, so it is safe in the page; your e-mail
+3. Open `src/data/profile.json` and replace the `"formEndpoint"` address with your endpoint URL. The form ID is a public endpoint, so it is safe in the page; your e-mail
    address stays in Formspree.
-4. Until the real endpoint is in place, the form shows "being set up" and its button is greyed out.
+4. If the address is not a valid Formspree one, the form shows "being set up" and its button is greyed out.
 
 ### Step 6 – Check your LinkedIn link
 
@@ -136,7 +137,7 @@ press the pencil ✏️ icon), then press **Commit changes**. The site rebuilds 
 | `profile.json` | Name, headline, region, LinkedIn link, the "At a glance" figures, form key |
 | `career.json` | Summary, jobs, skills, systems, education, development |
 | `projects.json` | The project cards. `"featured": true` puts a card on the home page |
-| `privacy.json` | App privacy policies and their "Last updated" date |
+| `privacy.json` | App privacy policies and their "Last updated" date, plus the date of this website's own notice (`websiteUpdated`) |
 | `site.json` | Which look the site uses, and whether your photo shows. Easiest changed with **Switch theme** (below) |
 
 - **New job:** in `career.json`, copy the first block under `"experience"`, paste it above, and
@@ -193,7 +194,8 @@ flowchart LR
 - The **Switch theme** workflow edits `site.json`, saves that change to `main` as
   `github-actions[bot]`, and then runs the normal publish step.
 - The contact form is a normal web form. It posts to Formspree, which e-mails you. On its free
-  plan the visitor then sees Formspree's own thank-you page; the site's **Thank you** page needs a paid plan. A hidden trap field catches most spam robots.
+  plan the visitor may see a short spam check and then Formspree's own thank-you page; sending them to
+  the site's **Thank you** page needs a paid plan and is set in Formspree. A hidden trap field catches most spam robots.
 - A Content-Security-Policy tag in every page allows only this site's own files and the form
   relay.
 

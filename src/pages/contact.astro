@@ -2,9 +2,6 @@
 import Base from '../layouts/Base.astro';
 import profile from '../data/profile.json';
 import { linkedinUrl, formReady } from '../lib/site';
-
-// After a successful send, the form service sends the visitor back here.
-const thanksUrl = new URL('/thanks/', Astro.site).href;
 ---
 
 <Base
@@ -64,8 +61,7 @@ const thanksUrl = new URL('/thanks/', Astro.site).href;
           <p class="muted">All fields are required unless marked optional.</p>
         </div>
 
-        <input type="hidden" name="_subject" value="New message from the portfolio website" />
-        <input type="hidden" name="_next" value={thanksUrl} />
+        <input type="hidden" name="subject" value="New message from the portfolio website" />
 
         <!-- Spam trap: hidden from people, filled in by bots. Formspree silently drops messages that fill it. -->
         <div class="trap" aria-hidden="true">
